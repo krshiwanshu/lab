@@ -1,1178 +1,772 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Shiwanshu Kumar - Software Engineer & Founder | Architecting cloud-native systems serving millions | AWS Activate Grant Recipient">
-    <title>Shiwanshu Kumar | Software Engineer & Founder</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --brand: #06b6d4;
-            --brand2: #7c3aed;
-            --accent: #22c55e;
-            --gold: #fbbf24;
-            --orange: #fb923c;
-            --pink: #ec4899;
-            --dark: #0f172a;
-            --darker: #020617;
-            --text: #e2e8f0;
-            --muted: #94a3b8;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: 
-                linear-gradient(135deg, 
-                    rgba(6,182,212,0.25) 0%, 
-                    rgba(124,58,237,0.25) 30%, 
-                    rgba(251,191,36,0.15) 60%, 
-                    rgba(34,197,94,0.25) 100%),
-                radial-gradient(circle at 20% 50%, rgba(124,58,237,0.2), transparent 40%),
-                radial-gradient(circle at 80% 80%, rgba(6,182,212,0.3), transparent 50%),
-                #0f172a;
-            background-attachment: fixed;
-            color: var(--text);
-            overflow-x: hidden;
-            position: relative;
-            line-height: 1.7;
-        }
-
-        /* Animated Overlay */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%),
-                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(6,182,212,0.03) 2px, rgba(6,182,212,0.03) 4px);
-            pointer-events: none;
-            z-index: 0;
-            animation: overlayPulse 15s ease infinite;
-        }
-
-        @keyframes overlayPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.8; }
-        }
-
-        /* Grid Pattern */
-        body::after {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
-            background-size: 60px 60px;
-            animation: gridMove 30s linear infinite;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(60px, 60px); }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.3s ease;
-        }
-
-        nav.scrolled {
-            background: rgba(15, 23, 42, 0.95);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--text);
-            letter-spacing: -1px;
-        }
-
-        .logo span {
-            color: var(--gold);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 3rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::before {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--brand), var(--gold));
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-
-        .nav-links a:hover {
-            color: var(--gold);
-            transform: translateY(-2px);
-        }
-
-        .nav-links a:hover::before {
-            width: 100%;
-        }
-
-        .mobile-menu {
-            display: none;
-            cursor: pointer;
-        }
-
-        .mobile-menu span {
-            display: block;
-            width: 25px;
-            height: 2px;
-            background: var(--text);
-            margin: 5px 0;
-            transition: all 0.3s;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 0 2rem;
-            z-index: 1;
-            text-align: center;
-        }
-
-        .hero-content {
-            max-width: 1200px;
-        }
-
-        .hero-tag {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--brand);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 1.5rem;
-            animation: fadeSlideDown 1s ease;
-            text-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
-        }
-
-        @keyframes fadeSlideDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-title {
-            font-size: clamp(2.5rem, 8vw, 5.5rem);
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(90deg, var(--brand) 0%, var(--brand2) 35%, var(--gold) 70%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 200% 200%;
-            animation: heroGradient 4s ease infinite, scaleUp 1s ease;
-            letter-spacing: -2px;
-        }
-
-        @keyframes heroGradient {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        @keyframes scaleUp {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .hero-subtitle {
-            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-            color: var(--muted);
-            max-width: 900px;
-            margin: 0 auto 3rem;
-            line-height: 1.8;
-            animation: fadeSlideUp 1s ease 0.3s both;
-        }
-
-        .hero-subtitle strong {
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Stats Grid */
-        .stats {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 3rem;
-            animation: fadeSlideUp 1s ease 0.6s both;
-        }
-
-        .stat {
-            background: linear-gradient(145deg, rgba(6,182,212,0.15), rgba(124,58,237,0.15));
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            padding: 2rem 3rem;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            transition: left 0.6s;
-        }
-
-        .stat:hover::before {
-            left: 100%;
-        }
-
-        .stat:hover {
-            transform: translateY(-12px) scale(1.05);
-            box-shadow: 0 25px 80px rgba(251, 191, 36, 0.5);
-            border-color: rgba(251, 191, 36, 0.4);
-        }
-
-        .stat h3 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--brand), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
-            line-height: 1;
-        }
-
-        .stat p {
-            color: var(--text);
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 0.5px;
-        }
-
-        .scroll-down {
-            position: absolute;
-            bottom: 3rem;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 2rem;
-            color: var(--brand);
-            animation: bounce 2s infinite;
-            cursor: pointer;
-            text-shadow: 0 0 30px rgba(6, 182, 212, 0.8);
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(15px); }
-        }
-
-        /* Sections */
-        section {
-            padding: 6rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-tag {
-            display: inline-block;
-            padding: 0.6rem 2rem;
-            background: rgba(6, 182, 212, 0.1);
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            border-radius: 50px;
-            color: var(--brand);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 900;
-            margin-bottom: 1rem;
-            background: linear-gradient(90deg, var(--brand), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-        }
-
-        .section-description {
-            font-size: 1.2rem;
-            color: var(--muted);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        /* Glass Card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--brand), transparent);
-            transition: left 0.6s;
-        }
-
-        .glass-card:hover::before {
-            left: 100%;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-8px) scale(1.01);
-            background: rgba(255, 255, 255, 0.08);
-            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.4);
-            border-color: rgba(6, 182, 212, 0.3);
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            padding: 2rem;
-        }
-
-        .project-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .project-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--gold);
-            margin-bottom: 1rem;
-        }
-
-        .project-description {
-            color: var(--muted);
-            line-height: 1.7;
-        }
-
-        /* Experience Timeline */
-        .timeline {
-            position: relative;
-            padding-left: 3rem;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(180deg, var(--brand), var(--brand2), var(--gold));
-        }
-
-        .timeline-item {
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -3.6rem;
-            top: 0;
-            width: 20px;
-            height: 20px;
-            background: var(--gold);
-            border-radius: 50%;
-            border: 4px solid var(--dark);
-            box-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.8); }
-            50% { box-shadow: 0 0 30px rgba(251, 191, 36, 1); }
-        }
-
-        .timeline-card {
-            padding: 2rem;
-        }
-
-        .timeline-card:hover {
-            transform: translateY(-8px) translateX(10px) scale(1.01);
-        }
-
-        .experience-header {
-            margin-bottom: 1.5rem;
-        }
-
-        .company-name {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--brand);
-            margin-bottom: 0.3rem;
-        }
-
-        .role-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .experience-period {
-            display: inline-block;
-            margin-top: 0.5rem;
-            padding: 0.5rem 1.2rem;
-            background: rgba(251, 191, 36, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            border-radius: 30px;
-            color: var(--gold);
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .experience-list {
-            list-style: none;
-            margin-top: 1rem;
-        }
-
-        .experience-list li {
-            color: var(--muted);
-            padding-left: 2rem;
-            margin-bottom: 0.8rem;
-            position: relative;
-            line-height: 1.7;
-        }
-
-        .experience-list li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: var(--brand);
-            font-size: 1.2rem;
-        }
-
-        /* Skills Section */
-        .skills-container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .skill-category {
-            margin-bottom: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .skill-category:first-child {
-            padding-top: 0;
-            border-top: none;
-        }
-
-        .skill-category-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--gold);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.7rem;
-        }
-
-        .skill-tag {
-            padding: 0.5rem 1rem;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text);
-            transition: all 0.3s ease;
-        }
-
-        .skill-tag:hover {
-            background: rgba(6, 182, 212, 0.1);
-            border-color: var(--brand);
-            transform: translateY(-3px);
-            color: var(--brand);
-        }
-
-        /* Contact Section */
-        .contact-content {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .contact-text {
-            font-size: 1.1rem;
-            color: var(--muted);
-            margin-bottom: 2rem;
-            line-height: 1.7;
-        }
-
-        .contact-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .btn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--brand), var(--brand2));
-            color: white;
-            box-shadow: 0 8px 30px rgba(6, 182, 212, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 50px rgba(6, 182, 212, 0.6);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: var(--brand);
-            color: var(--brand);
-            transform: translateY(-5px) scale(1.05);
-        }
-
-        /* Footer */
-        footer {
-            padding: 3rem 2rem;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(20px);
-        }
-
-        .footer-text {
-            color: var(--muted);
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-highlight {
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        /* Scroll Reveal */
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease-out;
-        }
-
-        .scroll-reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: rgba(15, 23, 42, 0.98);
-                flex-direction: column;
-                padding: 2rem;
-                gap: 1.5rem;
-                border-top: 1px solid rgba(255, 255, 255, 0.1);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu {
-                display: block;
-            }
-
-            .stats {
-                gap: 1rem;
-            }
-
-            .stat {
-                padding: 1.5rem 2rem;
-            }
-
-            .stat h3 {
-                font-size: 2.5rem;
-            }
-
-            .timeline {
-                padding-left: 2rem;
-            }
-
-            .timeline-item::before {
-                left: -2.6rem;
-            }
-
-            section {
-                padding: 4rem 1.5rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-buttons {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .skill-tags {
-                gap: 0.5rem;
-            }
-
-            .skill-tag {
-                font-size: 0.85rem;
-                padding: 0.4rem 0.8rem;
-            }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--darker);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, var(--brand), var(--gold));
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, var(--brand2), var(--orange));
-        }
-    </style>
-</head>
-<body>
-    <!-- Navigation -->
-    <nav id="nav">
-        <div class="nav-container">
-            <div class="logo">Shiwanshu<span>.</span></div>
-            <div class="mobile-menu" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://krshiwanshu.github.io/lab/" />
+    <meta property="og:url" content="https://krshiwanshu.github.io/lab/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <meta
+      name="description"
+      content="Shiwanshu Kumar is a Software Engineer and former founder in Chicago. Platform engineering at SpotOn. Founder and sole engineer of NADIS, now used across 24 facilities with 121 daily active users."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Shiwanshu Kumar — Software Engineer & Former Founder"
+    />
+    <meta
+      property="og:description"
+      content="Software Engineer. Former founder. Platform engineering at SpotOn. Built NADIS from zero, now used across 24 healthcare facilities."
+    />
+    <meta
+      property="og:image"
+      content="https://krshiwanshu.github.io/lab/assets/social-preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Shiwanshu Kumar — Software Engineer and former founder. 24 healthcare facilities. 121 daily active users. 70% less manual operations work."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Shiwanshu Kumar — Software Engineer & Former Founder</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/source-sans-3-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/styles.css?v=20261205-experience" />
+    <script src="assets/site.js?v=20261205-experience" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shiwanshu Kumar",
+        "jobTitle": "Software Engineer",
+        "description": "Software engineer and former founder working on distributed systems, secure identity, and practical AI.",
+        "email": "mailto:krshiwanshu@gmail.com",
+        "homeLocation": { "@type": "Place", "name": "Chicago, Illinois" },
+        "sameAs": [
+          "https://github.com/krshiwanshu",
+          "https://www.linkedin.com/in/shiwanshu-kumar"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Illinois Institute of Technology"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./"
+          ><span class="brand-mark" aria-hidden="true">sk<span>.</span></span
+          ><span>Shiwanshu Kumar</span></a
+        >
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#work">Work</a
+          ><a class="nav-secondary" href="#leadership">Leadership</a
+          ><a class="nav-secondary" href="#experience">Experience</a
+          ><a class="nav-contact" href="#contact">Let’s talk</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="profile-hero container" aria-labelledby="hero-title">
+        <div class="profile-topline">
+          <p class="eyebrow">Software Engineer</p>
+          <span class="availability"
+            ><span class="status-dot" aria-hidden="true"></span>Open to
+            conversations · Chicago</span
+          >
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-tag">⚡ Innovator • Architect • Founder</div>
-            <h1 class="hero-title">Software Engineer & Founder</h1>
-            <p class="hero-subtitle">
-                Architecting Cloud-Native, Event-Driven Systems Serving Millions • 
-                Founder of <strong>NADIS</strong> (HMS/EHR) • 
-                AWS Activate Grant Recipient • 
-                AI-Enabled Innovation • 
-                Strategy & Team Building
+        <h1 id="hero-title">Shiwanshu Kumar<span>.</span></h1>
+        <p class="profile-intro">
+          At <strong>SpotOn</strong>, I make production systems faster and lead
+          identity engineering. I also built <strong>NADIS</strong> from
+          scratch—now used by <strong>24 healthcare facilities.</strong>
+        </p>
+        <div class="profile-actions">
+          <a class="button button-primary" href="#work"
+            >Explore my work<svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="4" y="4" width="6" height="6" rx="1" />
+              <rect x="14" y="4" width="6" height="6" rx="1" />
+              <rect x="4" y="14" width="6" height="6" rx="1" />
+              <rect x="14" y="14" width="6" height="6" rx="1" /></svg></a
+          ><a
+            class="button button-secondary"
+            href="mailto:krshiwanshu@gmail.com?subject=Let%E2%80%99s%20talk%20engineering"
+            >Get in touch</a
+          ><a
+            class="profile-github"
+            href="https://github.com/krshiwanshu"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub<span class="sr-only"> (opens in a new tab)</span></a
+          >
+        </div>
+        <dl class="impact-grid" aria-label="Selected outcomes from my work">
+          <div class="impact-stat">
+            <dt>Merchant-request latency</dt>
+            <dd>
+              <span class="metric-context">SpotOn · 40–70 ms before</span
+              ><strong class="metric-value">~10<span>ms</span></strong
+              ><span class="metric-note">Batching & bounded concurrency</span>
+            </dd>
+          </div>
+          <div class="impact-stat">
+            <dt>Less manual operations work</dt>
+            <dd>
+              <span class="metric-context">SpotOn · Internal tooling</span
+              ><strong class="metric-value">70<span>%</span></strong
+              ><span class="metric-note"
+                >Tools I built for developer & ops teams</span
+              >
+            </dd>
+          </div>
+          <div class="impact-stat">
+            <dt>Healthcare facilities</dt>
+            <dd>
+              <span class="metric-context">NADIS · Built from zero</span
+              ><strong class="metric-value">24</strong
+              ><span class="metric-note">Founder & sole engineer</span>
+            </dd>
+          </div>
+          <div class="impact-stat">
+            <dt>Daily active users</dt>
+            <dd>
+              <span class="metric-context">NADIS · In use today</span
+              ><strong class="metric-value">121</strong
+              ><span class="metric-note">Across the healthcare platform</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="section container" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2 id="work-title">
+              What I built. <span class="text-plum">Some examples.</span>
+            </h2>
+          </div>
+          <p>The result first. The engineering decisions one click deeper.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-context">
+              <span>SpotOn</span><span>Production reliability</span>
+            </div>
+            <div class="work-result">
+              <div class="latency-transition">
+                <div class="latency-before">
+                  <span class="result-label">Before</span>
+                  <strong>40–70<span> ms</span></strong>
+                </div>
+                <span class="transition-arrow" aria-hidden="true">→</span>
+                <span class="sr-only">to</span>
+                <div class="latency-after">
+                  <span class="result-label">After</span>
+                  <strong>~10<span> ms</span></strong>
+                </div>
+              </div>
+              <span>Merchant-request latency</span>
+            </div>
+            <h3>I fixed a production bottleneck.</h3>
+            <p>
+              I diagnosed task exhaustion, batched merchant requests, and
+              limited concurrent calls across 7+ production applications.
             </p>
-            <div class="stats">
-                <div class="stat">
-                    <h3>1M+</h3>
-                    <p>Users Served</p>
-                </div>
-                <div class="stat">
-                    <h3>1000+</h3>
-                    <p>Patients Served</p>
-                </div>
-                <div class="stat">
-                    <h3>70%</h3>
-                    <p>Dev Time Saved</p>
-                </div>
-                <div class="stat">
-                    <h3>AWS</h3>
-                    <p>Founder Grant</p>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-down">↓</div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-        <div class="section-header scroll-reveal">
-            <div class="section-tag">🚀 About</div>
-            <h2 class="section-title">Engineering Excellence at Scale</h2>
-            <p class="section-description">
-                A results-driven tech leader with 7+ years architecting distributed systems, 
-                leading teams, and building platforms that serve millions
+            <p class="work-decision">
+              <strong>The decision:</strong> reduce unnecessary work and control
+              how much runs at once.
             </p>
+            <a class="case-link" href="case-studies/reliability.html"
+              >Read the engineering decisions<span class="sr-only"
+                >: SpotOn reliability</span
+              ><span aria-hidden="true">+</span></a
+            >
+          </article>
+          <article class="work-card">
+            <div class="work-context">
+              <span>NADIS</span><span>Founder · Sole engineer</span>
+            </div>
+            <div class="work-result">
+              <strong
+                ><span class="text-ochre">24</span> facilities.<br /><span
+                  class="text-plum"
+                  >121</span
+                >
+                daily users.</strong
+              ><span>Product adoption today</span>
+            </div>
+            <h3>I built a healthcare product from zero.</h3>
+            <p>
+              I owned the product, backend, frontend, infrastructure, and
+              clinical AI. The platform connects patient records, clinical care,
+              and billing.
+            </p>
+            <p class="work-decision">
+              <strong>The decision:</strong> a modular monolith with explicit
+              identity and access boundaries.
+            </p>
+            <a class="case-link" href="case-studies/nadis.html"
+              >Read the engineering decisions<span class="sr-only">: NADIS</span
+              ><span aria-hidden="true">+</span></a
+            >
+          </article>
+          <article class="work-card">
+            <div class="work-context">
+              <span>SpotOn</span><span>AI & developer experience</span>
+            </div>
+            <div class="work-result">
+              <strong
+                >Code with <span class="text-teal">tests.</span><br />Ready for
+                <span class="text-plum">review.</span></strong
+              ><span>An automated path to pull requests</span>
+            </div>
+            <h3>I built AI into the delivery workflow.</h3>
+            <p>
+              I connected Claude and OpenAI to repository context, temporary
+              execution environments, tests, and pull requests.
+            </p>
+            <p class="work-decision">
+              <strong>The decision:</strong> automate execution, verify changes,
+              and keep security guardrails human-reviewed.
+            </p>
+            <a class="case-link" href="case-studies/ai-sdlc.html"
+              >Read the engineering decisions<span class="sr-only"
+                >: AI delivery workflow</span
+              ><span aria-hidden="true">+</span></a
+            >
+          </article>
         </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-        <div class="section-header scroll-reveal">
-            <div class="section-tag">🎯 Highlights</div>
-            <h2 class="section-title">Featured Projects</h2>
+        <p class="work-note">
+          Company code is private. The case studies explain my ownership,
+          trade-offs, and outcomes.
+        </p>
+      </section>
+      <section
+        class="leadership-section"
+        id="leadership"
+        aria-labelledby="leadership-title"
+      >
+        <div class="container section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Technical leadership</p>
+              <h2 id="leadership-title">What I led.</h2>
+            </div>
+            <p>
+              Design ownership, cross-team delivery, and helping others ship.
+            </p>
+          </div>
+          <div class="leadership-toolbar">
+            <p id="leadership-hint">
+              Scroll through the work at your own pace.
+            </p>
+            <div
+              class="leadership-controls enhanced-only"
+              role="group"
+              aria-label="Scroll leadership examples"
+            >
+              <button
+                type="button"
+                data-leadership-prev
+                aria-label="Previous leadership example"
+                aria-controls="leadership-track"
+                disabled
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m14 6-6 6 6 6M8 12h12" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-leadership-next
+                aria-label="Next leadership example"
+                aria-controls="leadership-track"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m10 6 6 6-6 6M4 12h12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="leadership-track"
+            id="leadership-track"
+            tabindex="0"
+            role="region"
+            aria-label="Leadership examples"
+            aria-describedby="leadership-hint"
+          >
+            <article class="leadership-card">
+              <span class="leadership-scope">SpotOn · Identity</span>
+              <h3>One identity service.<br />Three product areas.</h3>
+              <p>
+                I lead centralized merchant identity across reporting,
+                reservations, and restaurant products, including role-based
+                access and two-factor authentication.
+              </p>
+            </article>
+            <article class="leadership-card">
+              <span class="leadership-scope">SpotOn · Express launch</span>
+              <h3>Coordinated a<br />cross-team rollout.</h3>
+              <p>
+                I led conflict-free PIN management across restaurant groups and
+                coordinated delivery with the Express launch team to unblock the
+                roadmap.
+              </p>
+            </article>
+            <article class="leadership-card">
+              <span class="leadership-scope">SpotOn · Observability</span>
+              <h3>Seven services.<br />A clearer view of identity.</h3>
+              <p>
+                I built observability for identity and authentication across
+                seven services, bringing user activity, failures, IP blocks,
+                failed attempts, and resets into view.
+              </p>
+            </article>
+            <article class="leadership-card">
+              <span class="leadership-scope"
+                >NADIS · Engineering ownership</span
+              >
+              <h3>Made the decisions.<br />Shipped the product.</h3>
+              <p>
+                As the only engineer, I chose the architecture, separated
+                clinical eligibility from login access, and built the product
+                through its handover.
+              </p>
+            </article>
+            <article class="leadership-card">
+              <span class="leadership-scope">Interra · Knowledge sharing</span>
+              <h3>Lead five person team<br />build on the platform.</h3>
+              <p>
+                I trained five staff members on cloud platform configuration and
+                building ServiceNow business rules, helping them put the
+                platform to work.
+              </p>
+            </article>
+          </div>
         </div>
-        <div class="projects-grid">
-            <div class="glass-card project-card scroll-reveal">
-                <span class="project-icon">🔐</span>
-                <div class="project-title">Unified Identity Platform</div>
-                <div class="project-description">
-                    Merchant User Management serving millions of monthly logins across fintech products. 
-                    Okta RBAC integration with 2FA, reducing support churn by 30%+.
-                </div>
-            </div>
-
-            <div class="glass-card project-card scroll-reveal">
-                <span class="project-icon">🧠</span>
-                <div class="project-title">NADIS Healthcare Platform</div>
-                <div class="project-description">
-                    AI-powered diagnostics and predictive insights integrated in multi-tenant EHR. 
-                    Serving 1000+ patients monthly with real-time alerts and report summarization.
-                </div>
-            </div>
-
-            <div class="glass-card project-card scroll-reveal">
-                <span class="project-icon">⚙️</span>
-                <div class="project-title">Product Entitlement System</div>
-                <div class="project-description">
-                    Kafka-based microservice for resilient updates across merchant hierarchies. 
-                    Automated POS configurations with event-driven architecture.
-                </div>
-            </div>
-
-            <div class="glass-card project-card scroll-reveal">
-                <span class="project-icon">🎯</span>
-                <div class="project-title">Multi-Location PIN Management</div>
-                <div class="project-description">
-                    Designed hierarchical PIN enforcement logic ensuring conflict-free distribution. 
-                    Observability dashboards with Grafana for authentication metrics.
-                </div>
-            </div>
-
-            <div class="glass-card project-card scroll-reveal">
-                <span class="project-icon">🚀</span>
-                <div class="project-title">DevOps Modernization</div>
-                <div class="project-description">
-                    CI/CD transformation using GitHub Actions and Jenkins. 
-                    Built dev toolkit reducing manual ops by 70% and improving deployment reliability.
-                </div>
-            </div>
-
-            <div class="glass-card project-card scroll-reveal">
-                <span class="project-icon">📊</span>
-                <div class="project-title">Authentication Observability</div>
-                <div class="project-description">
-                    Grafana dashboards monitoring Okta login metrics across 7+ production applications. 
-                    Real-time incident detection and performance tracking.
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-        <div class="section-header scroll-reveal">
-            <div class="section-tag">💼 Career</div>
-            <h2 class="section-title">Professional Journey</h2>
+      </section>
+      <section
+        class="section container"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Experience</p>
+            <h2 id="experience-title">The work behind the numbers.</h2>
+          </div>
         </div>
         <div class="timeline">
-            <!-- SpotOn -->
-            <div class="timeline-item scroll-reveal">
-                <div class="glass-card timeline-card">
-                    <div class="experience-header">
-                        <div class="company-name">SpotOn</div>
-                        <div class="role-name">Software Engineer | Acting Tech Lead</div>
-                        <div class="experience-period">Oct 2021 - Present</div>
-                    </div>
-                    <ul class="experience-list">
-                        <li>Led Unified Identity Platform with Okta RBAC, 2FA migrations, and standardized audits reducing support churn by 30%+</li>
-                        <li>Architected Product Entitlement System - Kafka-based microservice automating POS configurations across merchant hierarchies</li>
-                        <li>Pioneered Multi-Location PIN Management with hierarchical logic ensuring conflict-free distribution across sub-locations</li>
-                        <li>Modernized Developer Experience through CI/CD transformation using GitHub Actions and Jenkins, reducing manual ops by 70%</li>
-                        <li>Built Authentication Observability with Grafana dashboards for Okta login metrics across 7+ production apps</li>
-                    </ul>
-                </div>
+          <article class="timeline-row">
+            <div class="timeline-company">
+              <h3>SpotOn</h3>
+              <span>Oct 2021 — Present</span
+              ><span class="current-role">Current</span>
             </div>
-
-            <!-- NADIS -->
-            <div class="timeline-item scroll-reveal">
-                <div class="glass-card timeline-card">
-                    <div class="experience-header">
-                        <div class="company-name">NADIS (Founder)</div>
-                        <div class="role-name">Senior Backend / Platform Engineer & Founder</div>
-                        <div class="experience-period">2023 - Jun 2025</div>
-                    </div>
-                    <ul class="experience-list">
-                        <li>Founded multi-tenant HMS/EHR covering appointments, diagnostics, billing, and audiometry workflows - serving 1000+ monthly patients</li>
-                        <li>Integrated AI for patient diagnostics, real-time alerts, and automated report summarization</li>
-                        <li>Achieved AWS Activate Founder Grant recognition for innovative cloud-native healthcare platform</li>
-                        <li>Led 5-member cross-functional team overseeing architecture, product strategy, and technical implementation</li>
-                        <li>Built on AWS ECS with Celery/Redis workers, prioritizing HIPAA compliance and PHI security</li>
-                    </ul>
-                </div>
+            <div class="timeline-content">
+              <h4>Software Engineer · Acting Tech Lead</h4>
+              <p>Reliability, Event Driven System, Distributed System, identity and AI-assisted engineering.</p>
+              <ul>
+                <li>
+                  Lead merchant identity, user, and merchant service engineering
+                  across reporting, reservations, and restaurant products;
+                  migrated authentication to Okta with two-factor
+                  authentication.
+                </li>
+                <li>
+                  Built Kafka entitlement propagation with idempotent consumers,
+                  race-condition prevention, and recovery paths.
+                </li>
+                <li>
+                  <strong>PES — Product Email Service:</strong> built a service
+                  that stores merchant reviews and notifies downstream systems
+                  of changes. Developed through an experimental MongoDB
+                  migration, with telemetry requiring
+                  <strong>100% before/after review parity</strong> before
+                  cutover.
+                </li>
+                <li>
+                  <strong>Identity observability:</strong> built monitoring
+                  across <strong>7 services</strong> for user activity,
+                  authentication failures, IP blocks, failed attempts, and
+                  resets.
+                </li>
+                <li>
+                  <strong>Revenue modeling:</strong> built a model to extract
+                  and display revenue, cost, and discounts across software,
+                  services, cloud, and more granular business verticals,
+                  supporting deeper cost and revenue analysis.
+                </li>
+                <li>
+                  Moved <strong>9 services</strong> to <strong>uv</strong> for
+                  Python dependency and project management, speeding up
+                  developer workflows.
+                </li>
+                <li>
+                  Built developer and operations tools that cut manual work by
+                  <strong>70%</strong>, and reduced ownership-change rebooking
+                  from <strong>weeks to days</strong>.
+                </li>
+              </ul>
             </div>
-
-            <!-- Nationwide / IIT -->
-            <div class="timeline-item scroll-reveal">
-                <div class="glass-card timeline-card">
-                    <div class="experience-header">
-                        <div class="company-name">Nationwide Insurance / IIT</div>
-                        <div class="role-name">Application Developer & Research Assistant</div>
-                        <div class="experience-period">2019 - 2021</div>
-                    </div>
-                    <ul class="experience-list">
-                        <li>Developed automation pipelines for data ingestion and transformation in AWS ecosystem</li>
-                        <li>Implemented serverless incident triage tools reducing resolution time by 72 annual hours</li>
-                        <li>Research at IIT: Applied ML for crypto-market sentiment prediction using Python APIs and statistical modeling</li>
-                        <li>Built supervised learning models for rapid incident response, increasing operational efficiency by 5%</li>
-                    </ul>
-                </div>
+          </article>
+          <article class="timeline-row">
+            <div class="timeline-company">
+              <h3>NADIS</h3>
+              <span>2023 — Jun 2025</span
+              ><a
+                class="text-link"
+                href="https://nadishealth.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Visit the live product<span class="sr-only">
+                  (opens in a new tab)</span
+                ></a
+              >
             </div>
-
-            <!-- Earlier Roles -->
-            <div class="timeline-item scroll-reveal">
-                <div class="glass-card timeline-card">
-                    <div class="experience-header">
-                        <div class="company-name">Earlier Roles</div>
-                        <div class="role-name">Software Development Manager & MTS</div>
-                        <div class="experience-period">2017 - 2019</div>
-                    </div>
-                    <ul class="experience-list">
-                        <li><strong>Nuriss & Interra:</strong> Developed service automation APIs for enterprise integrations and KPI reporting</li>
-                        <li>Built backend services and client portals improving customer experience and retention by 15%</li>
-                        <li>Led microservices architecture transition, improving system scalability and maintainability</li>
-                        <li>Achieved 83% customer satisfaction for Service Now cloud platform within two months</li>
-                    </ul>
-                </div>
+            <div class="timeline-content">
+              <h4>Founder & Principal Engineer</h4>
+              <p>
+                Built from scratch and started as a side project; now used across
+                <strong>24 facilities</strong> with
+                <strong>121 daily active users</strong>.
+              </p>
+              <p class="handover-line">
+                <strong>What happened:</strong> I handed over the platform in
+                June 2025 and now provide occasional engineering guidance.
+              </p>
+              <p class="lesson-line">
+                <strong>What I learned:</strong> choose flexible architecture your
+                team can operate, and make access boundaries explicit before
+                adding features. Focus on model normalizations and security from Day1.
+              </p>
             </div>
+          </article>
+          <article class="timeline-row">
+            <div class="timeline-company">
+              <h3>Nationwide Insurance & Finance</h3>
+              <span>Sep 2020 — Oct 2021</span>
+            </div>
+            <div class="timeline-content">
+              <h4>Application Developer</h4>
+              <p>
+                Automated database deadlock remediation with AWS Lambda, saving
+                an estimated
+                <strong>72 hours of deployment delays per year</strong>.
+              </p>
+            </div>
+          </article>
+          <article class="timeline-row">
+            <div class="timeline-company">
+              <h3>Nuriss Life Care</h3>
+              <span>Jul 2017 — Jul 2018</span>
+            </div>
+            <div class="timeline-content">
+              <h4>Software Engineer · Founding Engineer</h4>
+              <p>
+                Built the clinical EHR data models connecting diagnostic
+                findings to prescriptions. Developed REST services with
+                <strong>Java, Spring Boot, and AWS</strong> to support real-time
+                clinical processing.
+              </p>
+            </div>
+          </article>
         </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills">
-        <div class="section-header scroll-reveal">
-            <div class="section-tag">⚙️ Tech Stack</div>
-            <h2 class="section-title">Skills & Technologies</h2>
-        </div>
-        <div class="skills-container scroll-reveal">
-            <div class="glass-card">
-                <div class="skill-category">
-                    <div class="skill-category-title">💻 Languages & Frameworks</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">FastAPI</span>
-                        <span class="skill-tag">Spring Boot</span>
-                        <span class="skill-tag">Django</span>
-                        <span class="skill-tag">React</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-category-title">☁️ Cloud & DevOps</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">AWS ECS</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Kubernetes</span>
-                        <span class="skill-tag">Jenkins</span>
-                        <span class="skill-tag">GitHub Actions</span>
-                        <span class="skill-tag">Terraform</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-category-title">🔄 Distributed Systems</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Kafka</span>
-                        <span class="skill-tag">Microservices</span>
-                        <span class="skill-tag">Event-Driven</span>
-                        <span class="skill-tag">REST APIs</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <div class="skill-category-title">🗄️ Databases & Observability</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">Redis</span>
-                        <span class="skill-tag">Grafana</span>
-                        <span class="skill-tag">Datadog</span>
-                    </div>
-                </div>
-
-                <div class="skill-category" style="border-bottom: none; margin-bottom: 0;">
-                    <div class="skill-category-title">🔐 Security & Leadership</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Okta</span>
-                        <span class="skill-tag">RBAC</span>
-                        <span class="skill-tag">AI/ML</span>
-                        <span class="skill-tag">Team Building</span>
-                        <span class="skill-tag">System Design</span>
-                        <span class="skill-tag">Agile/Scrum</span>
-                    </div>
-                </div>
+        <details class="earlier-experience">
+          <summary>
+            Earlier engineering & education<span
+              class="details-symbol"
+              aria-hidden="true"
+            ></span>
+          </summary>
+          <div class="earlier-grid">
+            <div>
+              <span class="eyebrow">2019 — 2020</span>
+              <h3>Illinois Institute of Technology</h3>
+              <p>
+                Research Assistant & Computing Web Analyst. Data APIs,
+                predictive models, and sentiment analysis.
+              </p>
             </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="section-header scroll-reveal">
-            <div class="section-tag">📬 Connect</div>
-            <h2 class="section-title">Let's Build Together</h2>
-        </div>
-        <div class="contact-content scroll-reveal">
-            <p class="contact-text">
-                Open to discussing opportunities, collaborations, or innovative tech solutions.
+            <div>
+              <span class="eyebrow">Jan — Jul 2017</span>
+              <h3>Interra Information Technologies</h3>
+              <p>
+                Member of Technical Staff. Built REST APIs, UI policies, and
+                business rules in ServiceNow; trained five colleagues on cloud
+                platform configuration.
+              </p>
+            </div>
+            <div>
+              <span class="eyebrow">Education</span>
+              <h3>M.S. Computer Science</h3>
+              <p>
+                Illinois Institute of Technology · 2020<br />B.S. Computer
+                Science & Engineering<br />University of Petroleum & Energy
+                Studies · 2017
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section
+        class="stack-section"
+        id="expertise"
+        aria-labelledby="stack-title"
+      >
+        <div class="container section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Technical range</p>
+              <h2 id="stack-title">
+                The stack behind <span class="text-teal">the work.</span>
+              </h2>
+            </div>
+            <p>
+              From production platforms to clinical AI. Grouped by the problems
+              they help solve.
             </p>
-            <div class="contact-buttons">
-                <a href="mailto:krshiwanshu@gmail.com" class="btn btn-primary">
-                    📧 Email
-                </a>
-                <a href="https://www.linkedin.com/in/shiwanshu-kumar" target="_blank" class="btn btn-outline">
-                    💼 LinkedIn
-                </a>
-                <a href="https://github.com/shiwanshukr" target="_blank" class="btn btn-outline">
-                    💻 GitHub
-                </a>
-                <a href="tel:7737861351" class="btn btn-outline">
-                    📱 Phone
-                </a>
-            </div>
+          </div>
+          <div class="stack-grid">
+            <article class="stack-card stack-card--blue">
+              <h3>Languages & applications</h3>
+              <p>APIs, backend services, and web interfaces.</p>
+              <ul
+                class="stack-list"
+                aria-label="Languages and application technologies"
+              >
+                <li>Python</li>
+                <li>TypeScript</li>
+                <li>JavaScript</li>
+                <li>Java</li>
+                <li>FastAPI</li>
+                <li>Django</li>
+                <li>Flask</li>
+                <li>Spring Boot</li>
+                <li>SQLAlchemy</li>
+                <li>HTML5</li>
+                <li>CSS</li>
+                <li>REST APIs</li>
+                <li>Progressive Web Apps</li>
+              </ul>
+            </article>
+            <article class="stack-card stack-card--teal">
+              <h3>Distributed systems & data</h3>
+              <p>
+                Event-driven services, concurrency, idempotency, and data
+                pipelines.
+              </p>
+              <ul
+                class="stack-list"
+                aria-label="Distributed systems and data technologies"
+              >
+                <li>PostgreSQL</li>
+                <li>SQL</li>
+                <li>MongoDB</li>
+                <li>NoSQL</li>
+                <li>Redis</li>
+                <li>Apache Kafka</li>
+                <li>Celery</li>
+                <li>Snowflake</li>
+                <li>Apache Spark</li>
+                <li>Amazon RDS</li>
+                <li>Microservices</li>
+                <li>Modular monoliths</li>
+              </ul>
+            </article>
+            <article class="stack-card stack-card--plum">
+              <h3>AI & agent engineering</h3>
+              <p>Clinical AI and coding workflows with human review.</p>
+              <ul class="stack-list" aria-label="AI and agent technologies">
+                <li>OpenAI / GPT</li>
+                <li>Anthropic / Claude</li>
+                <li>Google Gemini</li>
+                <li>MedGemma</li>
+                <li>RAG pipelines</li>
+                <li>Document embeddings</li>
+                <li>Agentic workflows</li>
+                <li>MCP servers</li>
+                <li>Guardrails</li>
+                <li>Verification & eval loops</li>
+              </ul>
+              <p class="stack-context">
+                MCP integrations include Grafana and Atlassian.
+              </p>
+            </article>
+            <article class="stack-card stack-card--ochre">
+              <h3>Machine learning & research</h3>
+              <p>Predictive models, sentiment analysis, and data collection.</p>
+              <ul
+                class="stack-list"
+                aria-label="Machine learning and research technologies"
+              >
+                <li>TensorFlow</li>
+                <li>scikit-learn</li>
+                <li>NumPy</li>
+                <li>Selenium</li>
+                <li>Predictive modeling</li>
+                <li>Sentiment analysis</li>
+                <li>Data structures & algorithms</li>
+              </ul>
+            </article>
+            <article class="stack-card stack-card--blue">
+              <h3>Cloud & infrastructure</h3>
+              <p>Containerized platforms and serverless services.</p>
+              <ul
+                class="stack-list"
+                aria-label="Cloud and infrastructure technologies"
+              >
+                <li>AWS</li>
+                <li>Amazon ECS</li>
+                <li>AWS Fargate</li>
+                <li>AWS Lambda</li>
+                <li>Amazon API Gateway</li>
+                <li>Amazon S3</li>
+                <li>Docker</li>
+                <li>Kubernetes</li>
+              </ul>
+            </article>
+            <article class="stack-card stack-card--teal">
+              <h3>Delivery & developer tools</h3>
+              <p>CI/CD, reproducible environments, and team workflows.</p>
+              <ul class="stack-list" aria-label="Delivery and developer tools">
+                <li>Git</li>
+                <li>GitHub Actions</li>
+                <li>Jenkins</li>
+                <li>Codefresh</li>
+                <li>Argo CD</li>
+                <li>GitOps</li>
+                <li>uv</li>
+                <li>Jira</li>
+                <li>ServiceNow</li>
+              </ul>
+            </article>
+            <article class="stack-card stack-card--plum">
+              <h3>Identity & security</h3>
+              <p>
+                Account lifecycles, access boundaries, and tenant isolation.
+              </p>
+              <ul
+                class="stack-list"
+                aria-label="Identity and security technologies"
+              >
+                <li>Okta</li>
+                <li>Amazon Cognito</li>
+                <li>SSO</li>
+                <li>OIDC</li>
+                <li>RBAC / PBAC</li>
+                <li>Two-factor authentication</li>
+                <li>Multi-tenant isolation</li>
+                <li>Audit trails</li>
+              </ul>
+            </article>
+            <article class="stack-card stack-card--ochre">
+              <h3>Observability</h3>
+              <p>
+                Authentication telemetry, service health, and incident
+                investigation.
+              </p>
+              <ul class="stack-list" aria-label="Observability technologies">
+                <li>Grafana</li>
+                <li>Datadog</li>
+                <li>Amazon CloudWatch</li>
+                <li>Kibana</li>
+              </ul>
+              <p class="stack-context">
+                Applied across identity and authentication services, entitlement
+                flows, and migration verification.
+              </p>
+            </article>
+          </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p class="footer-text">
-            © <span id="year"></span> <span class="footer-highlight">Shiwanshu Kumar</span> • 
-            Innovator | Architect | Founder
-        </p>
-        <p class="footer-text">
-            Built with vibrant gradients, modern CSS & ✨
-        </p>
+      </section>
+      <section
+        class="contact-section"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="container contact-inner">
+          <div class="contact-copy">
+            <p class="eyebrow">Let’s talk</p>
+            <h2 id="contact-title">
+              Have a role where<br />this work matters?
+            </h2>
+            <p>
+              I’m interested in software engineering roles where I can own
+              difficult systems, work across teams, and build useful
+              products—especially in platforms, AI, and healthcare.
+            </p>
+            <span class="availability"
+              ><span class="status-dot" aria-hidden="true"></span>Chicago · Open
+              to conversations</span
+            >
+          </div>
+          <div class="contact-panel">
+            <span class="eyebrow">Contact me directly</span
+            ><a class="email-address" href="mailto:krshiwanshu@gmail.com"
+              >krshiwanshu@gmail.com</a
+            >
+            <div class="contact-actions">
+              <a
+                class="button button-primary"
+                href="mailto:krshiwanshu@gmail.com?subject=Let%E2%80%99s%20talk%20engineering"
+                >Say hello<svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 6 9 7 9-7" /></svg></a
+              ><button
+                class="button button-secondary enhanced-only"
+                type="button"
+                data-copy-email="krshiwanshu@gmail.com"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="8" y="8" width="12" height="13" rx="2" />
+                  <path
+                    d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"
+                  /></svg
+                ><span data-copy-label>Copy email</span>
+              </button>
+            </div>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+            <div class="contact-socials">
+              <a
+                href="https://www.linkedin.com/in/shiwanshu-kumar"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn<span class="sr-only"> (opens in a new tab)</span></a
+              ><a
+                href="https://github.com/krshiwanshu"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub<span class="sr-only"> (opens in a new tab)</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer container">
+      <a class="footer-name" href="#main"
+        >Shiwanshu Kumar<span aria-hidden="true">.</span></a
+      >
+      <p>Software Engineer · Former founder</p>
+      <span>© <span data-year>2027</span></span>
     </footer>
-
-    <script>
-        // Set current year
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Navigation scroll effect
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('nav');
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-        });
-
-        // Mobile menu toggle
-        function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        }
-
-        // Close mobile menu on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('navLinks').classList.remove('active');
-            });
-        });
-
-        // Scroll reveal animation
-        const revealElements = document.querySelectorAll('.scroll-reveal');
-        
-        const revealOnScroll = () => {
-            revealElements.forEach(element => {
-                const elementTop = element.getBoundingClientRect().top;
-                const windowHeight = window.innerHeight;
-                
-                if (elementTop < windowHeight - 100) {
-                    element.classList.add('active');
-                }
-            });
-        };
-
-        window.addEventListener('scroll', revealOnScroll);
-        revealOnScroll(); // Initial check
-
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Scroll down indicator
-        document.querySelector('.scroll-down')?.addEventListener('click', () => {
-            document.querySelector('#about').scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    </script>
-</body>
+  </body>
 </html>

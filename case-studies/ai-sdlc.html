@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      rel="canonical"
+      href="https://krshiwanshu.github.io/lab/case-studies/ai-sdlc.html"
+    />
+    <meta
+      property="og:url"
+      content="https://krshiwanshu.github.io/lab/case-studies/ai-sdlc.html"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <title>An Agentic Software Delivery Workflow — Shiwanshu Kumar</title>
+    <meta
+      name="description"
+      content="How Shiwanshu Kumar connected frontier AI models, repository RAG, ephemeral runners, verification, and pull requests into an engineering delivery workflow at SpotOn."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="AI that fits the engineering lifecycle — Shiwanshu Kumar"
+    />
+    <meta
+      property="og:description"
+      content="Repository context, ephemeral execution, tests, pull requests, and human-reviewed security guardrails."
+    />
+    <meta
+      property="og:image"
+      content="https://krshiwanshu.github.io/lab/assets/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../assets/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261205-experience" />
+    <script src="../assets/site.js?v=20261205-experience" defer></script>
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../"
+          ><span class="brand-mark" aria-hidden="true">sk<span>.</span></span
+          ><span>Shiwanshu Kumar</span></a
+        >
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../#work">All work</a><a href="../#experience">Experience</a
+          ><a class="nav-contact" href="../#contact">Let’s talk</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <header class="case-hero container">
+        <a class="breadcrumb" href="../#work"
+          >Selected engineering / Case study</a
+        >
+        <p class="eyebrow">SpotOn · AI & developer experience</p>
+        <h1>AI that fits the<br />engineering lifecycle.</h1>
+        <p class="case-deck">
+          I built the workflow around the coding agent: repository context,
+          flexible model integration, ephemeral execution, service-specific
+          verification, and pull requests.
+        </p>
+        <dl class="case-facts">
+          <div>
+            <dt>My role</dt>
+            <dd>Architecture & end-to-end implementation</dd>
+          </div>
+          <div>
+            <dt>Model integration</dt>
+            <dd>Claude & OpenAI</dd>
+          </div>
+          <div>
+            <dt>Delivery artifact</dt>
+            <dd>Tested changes in a pull request</dd>
+          </div>
+        </dl>
+      </header>
+      <div class="case-layout container">
+        <aside class="case-sidebar">
+          <nav aria-label="On this page">
+            <span class="eyebrow">In this case study</span
+            ><a href="#problem">The problem</a
+            ><a href="#architecture">Architecture & trade-offs</a
+            ><a href="#guardrails">Security & verification</a
+            ><a href="#impact">The impact</a>
+            <ul class="tags" aria-label="Technologies and concepts">
+              <li>RAG</li>
+              <li>Document embeddings</li>
+              <li>Claude</li>
+              <li>OpenAI</li>
+              <li>Ephemeral runners</li>
+              <li>Verification loops</li>
+            </ul>
+          </nav>
+        </aside>
+        <article
+          class="case-article"
+          aria-label="AI software development case study"
+        >
+          <section id="problem">
+            <h2>The problem</h2>
+            <p>
+              A frontier model can generate code, but an engineering team needs
+              a change that fits the existing codebase, passes the relevant
+              checks, and is ready to review. A useful integration has to
+              connect those steps.
+            </p>
+            <p>
+              I built a flexible execution harness and integrated frontier
+              models across the software development lifecycle, bringing
+              repository-specific context and verification into the workflow.
+            </p>
+          </section>
+          <section id="architecture">
+            <h2>Architecture & trade-offs</h2>
+            <h3>Ground the work in the repository</h3>
+            <p>
+              RAG pipelines and document embeddings indexed established codebase
+              patterns. The aim was to give the agent relevant context for the
+              service it was changing, rather than relying only on general model
+              knowledge.
+            </p>
+            <p>
+              <strong>The trade-off:</strong> retrieval creates its own
+              maintenance problem. Context has to stay relevant to the
+              repository, and retrieving a pattern does not prove that the
+              resulting change is correct. That is why execution and
+              verification sit in the same workflow.
+            </p>
+            <h3>Keep model integration flexible</h3>
+            <p>
+              I built the harness to support different frontier models, using
+              Claude and OpenAI as implementations. Model integration was one
+              part of the system; the surrounding workflow still had to provide
+              context, run code, and produce something an engineer could
+              inspect.
+            </p>
+            <p>
+              <strong>The trade-off:</strong> a flexible model layer reduces
+              dependence on a single provider, but model behavior still varies.
+              A shared integration surface cannot replace testing the actual
+              output.
+            </p>
+            <figure class="architecture-figure">
+              <div class="architecture-steps">
+                <div class="architecture-step">
+                  <strong>Context</strong
+                  ><span>Repository patterns & retrieval</span>
+                </div>
+                <div class="architecture-step highlight">
+                  <strong>Execute</strong
+                  ><span>Coding agent in an ephemeral runner</span>
+                </div>
+                <div class="architecture-step">
+                  <strong>Verify</strong
+                  ><span>Tests & service-specific checks</span>
+                </div>
+                <div class="architecture-step">
+                  <strong>Review</strong
+                  ><span>A pull request engineers can inspect</span>
+                </div>
+              </div>
+              <figcaption>
+                Simplified delivery flow. Security guardrails are reviewed by
+                people; verification is part of the execution harness.
+              </figcaption>
+            </figure>
+            <h3>Run the change, then open the pull request</h3>
+            <p>
+              An ephemeral runner gave the coding agent access to the
+              repository, ran the test suite, and opened a pull request. This
+              connected model output to the existing code-review process.
+            </p>
+            <p>
+              <strong>The trade-off:</strong> ephemeral execution adds
+              environment setup to each run. In return, the workflow has a
+              defined execution lifecycle and a concrete result to inspect: the
+              change and its verification results.
+            </p>
+          </section>
+          <section id="guardrails">
+            <h2>Security and verification are part of the workflow.</h2>
+            <p>
+              Human review of security guardrails remained a requirement. The
+              harness also applied automated policy guardrails and
+              service-specific verification loops for destructive and
+              non-destructive operations.
+            </p>
+            <div class="decision-note">
+              <span class="eyebrow">The engineering principle</span>
+              <p>
+                A generated change needs evidence. Repository context helps the
+                model propose a change; tests and service-specific checks help
+                an engineer evaluate it.
+              </p>
+            </div>
+            <p>
+              Test coverage and the quality of the checks still matter. A green
+              test suite is useful evidence, while the pull request remains the
+              place to inspect the implementation and its implications.
+            </p>
+          </section>
+          <section id="impact">
+            <h2>The impact</h2>
+            <ul class="outcome-list">
+              <li>
+                <strong>Context to pull request</strong
+                ><span
+                  >Connected retrieval, execution, tests, and PR creation in one
+                  workflow.</span
+                >
+              </li>
+              <li>
+                <strong>Flexible model support</strong
+                ><span
+                  >Integrated Claude and OpenAI through a harness designed for
+                  multiple frontier models.</span
+                >
+              </li>
+            </ul>
+            <p>
+              The result was a working delivery path for AI-assisted changes
+              across the SDLC, with repository context, automated execution, and
+              verification built in. It made the output usable within the team’s
+              engineering process.
+            </p>
+            <p class="source-note">
+              Company implementation and source code are private. This case
+              study describes the workflow and my contribution without
+              publishing internal repository details.
+            </p>
+          </section>
+          <div class="case-closing">
+            <p>Turning AI experiments into engineering tools?</p>
+            <a
+              class="button button-primary"
+              href="mailto:krshiwanshu@gmail.com?subject=Let%E2%80%99s%20talk%20AI%20engineering"
+              >Let’s talk about it</a
+            >
+          </div>
+        </article>
+      </div>
+      <section class="related-case" aria-labelledby="next-case-title">
+        <div class="container">
+          <div>
+            <p class="eyebrow">The production systems behind the tools</p>
+            <h2 id="next-case-title">From 40–70 ms to ~10 ms at SpotOn.</h2>
+          </div>
+          <a class="button button-secondary" href="reliability.html"
+            >Explore the reliability work</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer container">
+      <a class="footer-name" href="../"
+        >Shiwanshu Kumar<span aria-hidden="true">.</span></a
+      >
+      <p>Thoughtful engineering. Useful software.</p>
+      <span>© <span data-year>2026</span></span>
+    </footer>
+  </body>
+</html>

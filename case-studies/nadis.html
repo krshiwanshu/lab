@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      rel="canonical"
+      href="https://krshiwanshu.github.io/lab/case-studies/nadis.html"
+    />
+    <meta
+      property="og:url"
+      content="https://krshiwanshu.github.io/lab/case-studies/nadis.html"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <title>NADIS: One Engineer, 24 Facilities — Shiwanshu Kumar</title>
+    <meta
+      name="description"
+      content="The architecture behind NADIS: a modular monolith, multi-axis identity, clinical AI, and multi-tenant healthcare software built by founder and sole engineer Shiwanshu Kumar."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="NADIS: from a blank repo to real clinical care — Shiwanshu Kumar"
+    />
+    <meta
+      property="og:description"
+      content="24 facilities. 121 daily active users. Built from zero by one founding engineer, then handed over to an operating team."
+    />
+    <meta
+      property="og:image"
+      content="https://krshiwanshu.github.io/lab/assets/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../assets/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261205-experience" />
+    <script src="../assets/site.js?v=20261205-experience" defer></script>
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../"
+          ><span class="brand-mark" aria-hidden="true">sk<span>.</span></span
+          ><span>Shiwanshu Kumar</span></a
+        >
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../#work">All work</a><a href="../#experience">Experience</a
+          ><a class="nav-contact" href="../#contact">Let’s talk</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <header class="case-hero container">
+        <a class="breadcrumb" href="../#work"
+          >Selected engineering / Case study</a
+        >
+        <p class="eyebrow">NADIS · Founder & sole engineer</p>
+        <h1>One founding engineer.<br />Now used by 24 facilities.</h1>
+        <p class="case-deck">
+          I built NADIS from scratch as its only engineer: patient records,
+          clinical AI, billing, and access control. Today, the platform serves
+          24 healthcare facilities and 121 daily active users.
+        </p>
+        <dl class="case-facts">
+          <div>
+            <dt>My role</dt>
+            <dd>Founder & Principal Engineer</dd>
+          </div>
+          <div>
+            <dt>Build & handover</dt>
+            <dd>2023 — June 2025</dd>
+          </div>
+          <div>
+            <dt>Platform scale</dt>
+            <dd>24 facilities · 121 daily active users</dd>
+          </div>
+        </dl>
+      </header>
+      <div class="case-layout container">
+        <aside class="case-sidebar">
+          <nav aria-label="On this page">
+            <span class="eyebrow">In this case study</span
+            ><a href="#problem">The problem</a
+            ><a href="#architecture">Architecture & trade-offs</a
+            ><a href="#identity">Identity & security</a
+            ><a href="#ai">Clinical AI & billing</a
+            ><a href="#impact">The impact</a>
+            <ul class="tags" aria-label="Technologies">
+              <li>Python</li>
+              <li>PostgreSQL</li>
+              <li>AWS ECS Fargate</li>
+              <li>Celery</li>
+              <li>Redis</li>
+              <li>RAG</li>
+              <li>RBAC / PBAC</li>
+            </ul>
+          </nav>
+        </aside>
+        <article class="case-article" aria-label="NADIS case study">
+          <section id="problem">
+            <h2>The problem</h2>
+            <p>
+              A healthcare platform needs to connect appointments, patient
+              records, prescriptions, diagnostics, pharmacy, and billing. But a
+              connected workflow cannot mean unrestricted access across
+              facilities or interchangeable clinical and administrative
+              permissions.
+            </p>
+            <p>
+              As the founder and only engineer, I owned the product,
+              architecture, full-stack implementation, and deployment. The
+              central challenge was building enough structure for those domains
+              without taking on the operational overhead of a distributed
+              service for each one.
+            </p>
+          </section>
+          <section id="architecture">
+            <h2>Architecture & trade-offs</h2>
+            <h3>A modular monolith, with deliberate boundaries</h3>
+            <p>
+              I chose a modular monolith over microservices. The application
+              shared a PostgreSQL database, but modules avoided cross-module
+              imports and cross-module foreign keys. I kept ID resolution within
+              module boundaries instead of pulling it into shared libraries.
+            </p>
+            <div class="decision-note">
+              <span class="eyebrow">The trade-off I accepted</span>
+              <p>
+                Less operational overhead and clearer module separation, in
+                exchange for duplicated ID-resolution logic and
+                application-level responsibility for cross-module consistency.
+              </p>
+            </div>
+            <p>
+              A shared database makes relational coupling convenient. Avoiding
+              cross-module foreign keys gives up some database-enforced
+              integrity across those boundaries. It means identity validity and
+              lifecycle rules must be handled deliberately in the application; a
+              table relationship alone cannot stand in for a business rule.
+            </p>
+            <figure class="architecture-figure">
+              <div class="architecture-steps">
+                <div class="architecture-step">
+                  <strong>Identity</strong
+                  ><span>People, facilities, capabilities</span>
+                </div>
+                <div class="architecture-step">
+                  <strong>Clinical</strong
+                  ><span>Records, prescriptions, diagnostics</span>
+                </div>
+                <div class="architecture-step">
+                  <strong>Billing</strong
+                  ><span>Invoices, credits, payments</span>
+                </div>
+              </div>
+              <div class="module-database" style="margin-top: 17px">
+                Shared PostgreSQL · Explicit module boundaries
+              </div>
+              <figcaption>
+                A simplified view of the modular monolith. Shared infrastructure
+                did not imply shared ownership of every domain model.
+              </figcaption>
+            </figure>
+            <h3>Infrastructure sized for the product</h3>
+            <p>
+              I deployed the platform on AWS ECS Fargate and RDS PostgreSQL,
+              with Celery and Redis for background work. An installable PWA
+              brought the clinical and administrative workflows to desktop,
+              Android, and iOS. An AWS Activate Founder Grant supported the
+              infrastructure.
+            </p>
+          </section>
+          <section id="identity">
+            <h2>Identity is more than a login.</h2>
+            <p>
+              A person can belong to multiple facilities and hold several roles.
+              Whether they can authenticate, access a facility, or practice
+              clinically are separate questions. I modeled four independent
+              lifecycle axes.
+            </p>
+            <div
+              class="table-wrap"
+              role="region"
+              aria-label="Independent identity lifecycle axes"
+              tabindex="0"
+            >
+              <table class="case-table">
+                <caption>
+                  Four lifecycles, four responsibilities
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">What it controls</th>
+                    <th scope="col">State</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">User identity</th>
+                    <td>The global person and authentication eligibility.</td>
+                    <td>Active, locked, disabled.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Facility seat</th>
+                    <td>Membership and access within a particular facility.</td>
+                    <td>Pending approval, active, suspended, merged.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Doctor</th>
+                    <td>Global clinical eligibility, independent of login.</td>
+                    <td>Active or inactive.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hospital</th>
+                    <td>The facility’s own operational lifecycle.</td>
+                    <td>Status plus a separate deactivation timestamp.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Clinical deactivation should not automatically remove a doctor’s
+              authorized access to historical charts or pay records. Suspending
+              a facility seat, however, must remove access to that facility’s
+              data. One overloaded “active” flag cannot express both correctly.
+            </p>
+            <h3>Keep lifecycle and authorization state aligned</h3>
+            <p>
+              The facility-seat model kept <code>is_active</code> synchronized
+              with status through SQLAlchemy insert and update hooks. OIDC login
+              handoff and Cognito state also had to be considered alongside the
+              application’s own lifecycle state.
+            </p>
+            <p>
+              I migrated coarse role gates toward capability checks, moving from
+              <code>@roles_required</code> to <code>@permission_required</code>.
+              This let authorization describe the action someone could perform,
+              while retaining organization, facility, and role boundaries.
+            </p>
+            <p>
+              <strong>The trade-off:</strong> independent lifecycles make
+              transitions more complex, but preserve the distinction between
+              authentication, employment or membership, clinical eligibility,
+              and facility availability. Audit trails make those changes
+              inspectable.
+            </p>
+          </section>
+          <section id="ai">
+            <h2>Clinical AI and financial correctness</h2>
+            <h3>AI inside a clinician’s workflow</h3>
+            <p>
+              I integrated Gemini, Claude, and OpenAI APIs with domain-specific
+              RAG pipelines for clinical note summarization, differential
+              diagnosis suggestions, and lab Q&A. These features reached
+              production with clinical validation guardrails and clinicians in
+              the loop.
+            </p>
+            <p>
+              The product decision was to make model output useful inside an
+              existing clinical workflow, with a person responsible for
+              reviewing it. Generating an answer was only part of the feature.
+            </p>
+            <h3>Billing across several domains</h3>
+            <p>
+              Consultations, pharmacy, and diagnostics shared invoicing,
+              payments, refunds, and per-counter receipt sequencing. The billing
+              model had to support polymorphic relationships in both directions,
+              GST rules, and concurrent credit operations.
+            </p>
+            <p>
+              That made billing a domain-modeling and consistency problem as
+              much as a user-interface problem. I also built SMS and email
+              communication with scheduled notifications, verified templates,
+              and credit-based usage tracking.
+            </p>
+          </section>
+          <section id="impact">
+            <h2>The impact—and what happened next</h2>
+            <ul class="outcome-list">
+              <li>
+                <strong>24 facilities</strong
+                ><span>Healthcare facilities using the platform today.</span>
+              </li>
+              <li>
+                <strong>121 daily active users</strong
+                ><span>Current day-to-day adoption across the platform.</span>
+              </li>
+              <li>
+                <strong>27,000+ patient records</strong
+                ><span
+                  >Registered records supporting clinical and operational
+                  workflows.</span
+                >
+              </li>
+              <li>
+                <strong>One founding engineer</strong
+                ><span
+                  >I owned product, architecture, implementation, and
+                  deployment.</span
+                >
+              </li>
+            </ul>
+            <p class="nadis-transition">
+              <strong>What happened:</strong> I handed over the platform in June
+              2025. I am no longer its active developer and provide occasional
+              engineering guidance.
+            </p>
+            <p>
+              <strong>What I learned:</strong> choose flexible architecture your team
+              can operate, and make access boundaries explicit before adding
+              features. Focus on models normalizations & security from Day1.
+            </p>
+            <p>
+              <a
+                href="https://nadishealth.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Visit the live NADIS product<span class="sr-only">
+                  (opens in a new tab)</span
+                ></a
+              >
+            </p>
+            <p class="source-note">
+              Facility and user counts describe current adoption, after the
+              handover. Company source code is private.
+            </p>
+          </section>
+          <div class="case-closing">
+            <p>Building a healthcare product or platform?</p>
+            <a
+              class="button button-primary"
+              href="mailto:krshiwanshu@gmail.com?subject=Let%E2%80%99s%20talk%20healthcare%20engineering"
+              >Let’s compare notes</a
+            >
+          </div>
+        </article>
+      </div>
+      <section class="related-case" aria-labelledby="next-case-title">
+        <div class="container">
+          <div>
+            <p class="eyebrow">More applied AI</p>
+            <h2 id="next-case-title">
+              From repository context to reviewed code.
+            </h2>
+          </div>
+          <a class="button button-secondary" href="ai-sdlc.html"
+            >Explore the AI workflow</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer container">
+      <a class="footer-name" href="../"
+        >Shiwanshu Kumar<span aria-hidden="true">.</span></a
+      >
+      <p>Thoughtful engineering. Useful software.</p>
+      <span>© <span data-year>2026</span></span>
+    </footer>
+  </body>
+</html>
