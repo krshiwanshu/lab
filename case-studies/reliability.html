@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      rel="canonical"
+      href="https://krshiwanshu.github.io/lab/case-studies/reliability.html"
+    />
+    <meta
+      property="og:url"
+      content="https://krshiwanshu.github.io/lab/case-studies/reliability.html"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <title>From 40–70 ms to ~10 ms at SpotOn — Shiwanshu Kumar</title>
+    <meta
+      name="description"
+      content="How Shiwanshu Kumar reduced task saturation across 7+ production applications by batching merchant IDs and bounding concurrent network calls."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Faster merchant requests at SpotOn — Shiwanshu Kumar"
+    />
+    <meta
+      property="og:description"
+      content="The problem, architecture, and trade-offs behind reducing per-pod task saturation across 7+ production applications."
+    />
+    <meta
+      property="og:image"
+      content="https://krshiwanshu.github.io/lab/assets/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../assets/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261205-experience" />
+    <script src="../assets/site.js?v=20261205-experience" defer></script>
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../"
+          ><span class="brand-mark" aria-hidden="true">sk<span>.</span></span
+          ><span>Shiwanshu Kumar</span></a
+        >
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../#work">All work</a><a href="../#experience">Experience</a
+          ><a class="nav-contact" href="../#contact">Let’s talk</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <header class="case-hero container">
+        <a class="breadcrumb" href="../#work"
+          >Selected engineering / Case study</a
+        >
+        <p class="eyebrow">SpotOn · Distributed systems</p>
+        <h1>From 40–70 ms<br />to ~10 ms.</h1>
+        <p class="case-deck">
+          I cut merchant-request latency by batching related merchant IDs and
+          bounding concurrent network calls. The work resolved per-pod task
+          exhaustion across 7+ production applications.
+        </p>
+        <dl class="case-facts">
+          <div>
+            <dt>My role</dt>
+            <dd>Diagnosis & implementation</dd>
+          </div>
+          <div>
+            <dt>Scope</dt>
+            <dd>7+ production applications</dd>
+          </div>
+          <div>
+            <dt>Reported outcome</dt>
+            <dd>40–70 ms before · ~10 ms after</dd>
+          </div>
+        </dl>
+      </header>
+      <div class="case-layout container">
+        <aside class="case-sidebar">
+          <nav aria-label="On this page">
+            <span class="eyebrow">In this case study</span
+            ><a href="#problem">The problem</a
+            ><a href="#architecture">Architecture & trade-offs</a
+            ><a href="#impact">The impact</a
+            ><a href="#context">Related platform work</a>
+            <ul class="tags" aria-label="Concepts">
+              <li>Concurrency</li>
+              <li>Network I/O</li>
+              <li>Batching</li>
+              <li>Observability</li>
+            </ul>
+          </nav>
+        </aside>
+        <article class="case-article" aria-label="Concurrency case study">
+          <section id="problem">
+            <h2>The problem</h2>
+            <p>
+              Merchant hierarchies associate a parent with multiple child
+              merchant identifiers. Request paths made separate network calls
+              for those identifiers, multiplying the work performed for a single
+              parent.
+            </p>
+            <p>
+              Under concurrent load, that fan-out saturated per-pod tasks and
+              exhausted resources. The result was elevated tail latency across
+              production applications. Simply doing more work at once was making
+              the system less responsive.
+            </p>
+            <div class="decision-note">
+              <span class="eyebrow">The key distinction</span>
+              <p>
+                The number of useful business operations and the number of
+                network calls did not need to grow together.
+              </p>
+            </div>
+          </section>
+          <section id="architecture">
+            <h2>Architecture & trade-offs</h2>
+            <h3>Bound the number of concurrent calls</h3>
+            <p>
+              I limited how many network calls could run at a time. This
+              directly addressed task saturation: additional work could no
+              longer create an unrestricted wave of in-flight requests.
+            </p>
+            <p>
+              <strong>The trade-off:</strong> a concurrency cap gives up some
+              maximum parallelism to control resource use. The right limit must
+              account for the work each call consumes and the capacity of the
+              downstream service.
+            </p>
+            <h3>Batch related merchant identifiers</h3>
+            <p>
+              I changed the request pattern to send multiple child merchant
+              BLIDs associated with a parent in one call, instead of issuing a
+              separate call for each. This reduced the total number of calls and
+              the time spent completing the work.
+            </p>
+            <p>
+              <strong>The trade-off:</strong> batching reduces request overhead,
+              but batch size affects payload size, failure granularity, and how
+              much work waits on one response. It complements a concurrency
+              limit; it does not replace one.
+            </p>
+            <details class="architecture-detail">
+              <summary>
+                Explore the before-and-after architecture<span
+                  class="details-symbol"
+                  aria-hidden="true"
+                ></span>
+              </summary>
+              <div class="system-note">
+                <div class="note-meta">
+                  <span class="eyebrow">Inside the work</span
+                  ><span class="note-company">SpotOn · Reliability</span>
+                </div>
+                <div class="note-heading">
+                  <h3>Compare the request patterns</h3>
+                  <span class="note-symbol" aria-hidden="true"
+                    ><svg viewBox="0 0 32 32">
+                      <path d="M4 8h7l10 16h7M4 24h7L21 8h7" />
+                      <circle cx="4" cy="8" r="2" />
+                      <circle cx="4" cy="24" r="2" />
+                      <circle cx="28" cy="8" r="2" />
+                      <circle cx="28" cy="24" r="2" /></svg
+                  ></span>
+                </div>
+                <div
+                  class="diagram-toggle enhanced-only"
+                  role="group"
+                  aria-label="Compare request architectures"
+                >
+                  <button
+                    type="button"
+                    data-architecture="before"
+                    aria-pressed="false"
+                    aria-controls="request-diagram"
+                  >
+                    Before</button
+                  ><button
+                    type="button"
+                    data-architecture="after"
+                    aria-pressed="true"
+                    aria-controls="request-diagram"
+                  >
+                    After the fix
+                  </button>
+                </div>
+                <div id="request-diagram" class="request-diagram">
+                  <div data-diagram="after">
+                    <svg
+                      class="flow-diagram"
+                      viewBox="0 0 390 220"
+                      role="img"
+                      aria-labelledby="after-title after-description"
+                    >
+                      <title id="after-title">
+                        Batched requests with bounded concurrency
+                      </title>
+                      <desc id="after-description">
+                        Related merchant IDs are grouped into batches. A
+                        concurrency limit controls calls to the downstream
+                        service, reducing fan-out and resource exhaustion.
+                      </desc>
+                      <g class="diagram-lines">
+                        <path
+                          d="M91 67h24q12 0 12 12v30q0 12 12 12h18M91 121h66M91 175h24q12 0 12-12v-30q0-12 12-12h18M234 121h26q12 0 12-12V79q0-12 12-12h14M234 121h64M234 121h26q12 0 12 12v30q0 12 12 12h14"
+                        />
+                      </g>
+                      <text class="diagram-caption" x="16" y="25">
+                        MERCHANT IDs
+                      </text>
+                      <text class="diagram-caption" x="279" y="25">
+                        DOWNSTREAM
+                      </text>
+                      <g class="diagram-node">
+                        <rect x="16" y="48" width="76" height="38" rx="7" />
+                        <rect x="16" y="102" width="76" height="38" rx="7" />
+                        <rect x="16" y="156" width="76" height="38" rx="7" />
+                      </g>
+                      <g class="batch-dots">
+                        <circle cx="36" cy="67" r="4" />
+                        <circle cx="54" cy="67" r="4" />
+                        <circle cx="72" cy="67" r="4" />
+                        <circle cx="36" cy="121" r="4" />
+                        <circle cx="54" cy="121" r="4" />
+                        <circle cx="72" cy="121" r="4" />
+                        <circle cx="36" cy="175" r="4" />
+                        <circle cx="54" cy="175" r="4" />
+                        <circle cx="72" cy="175" r="4" />
+                      </g>
+                      <rect
+                        class="diagram-gate"
+                        x="157"
+                        y="87"
+                        width="78"
+                        height="68"
+                        rx="9"
+                      />
+                      <path
+                        class="gate-icon"
+                        d="M181 110h30m-30 8h30m-30 8h30"
+                      />
+                      <text
+                        class="diagram-gate-label"
+                        x="196"
+                        y="143"
+                        text-anchor="middle"
+                      >
+                        Bounded
+                      </text>
+                      <g class="diagram-node">
+                        <rect x="298" y="48" width="76" height="38" rx="7" />
+                        <rect x="298" y="102" width="76" height="38" rx="7" />
+                        <rect x="298" y="156" width="76" height="38" rx="7" />
+                      </g>
+                      <g class="diagram-text" text-anchor="middle">
+                        <text x="336" y="73">Batch</text>
+                        <text x="336" y="127">Batch</text>
+                        <text x="336" y="181">Batch</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <div data-diagram="before" hidden>
+                    <svg
+                      class="flow-diagram"
+                      viewBox="0 0 390 220"
+                      role="img"
+                      aria-labelledby="before-title before-description"
+                    >
+                      <title id="before-title">
+                        Separate calls competing for resources
+                      </title>
+                      <desc id="before-description">
+                        Individual merchant requests fan out without a
+                        concurrency limit, saturating per-pod tasks and
+                        exhausting resources.
+                      </desc>
+                      <text class="diagram-caption" x="16" y="25">
+                        MERCHANT IDs
+                      </text>
+                      <text class="diagram-caption" x="279" y="25">
+                        DOWNSTREAM
+                      </text>
+                      <g class="diagram-lines diagram-lines-busy">
+                        <path
+                          d="M91 60C167 60 198 88 298 88M91 84C167 84 198 143 298 143M91 108C167 108 198 88 298 88M91 132C167 132 198 143 298 143M91 156C167 156 198 88 298 88M91 180C167 180 198 143 298 143"
+                        />
+                      </g>
+                      <g class="diagram-node">
+                        <rect x="16" y="48" width="76" height="24" rx="5" />
+                        <rect x="16" y="72" width="76" height="24" rx="5" />
+                        <rect x="16" y="96" width="76" height="24" rx="5" />
+                        <rect x="16" y="120" width="76" height="24" rx="5" />
+                        <rect x="16" y="144" width="76" height="24" rx="5" />
+                        <rect x="16" y="168" width="76" height="24" rx="5" />
+                      </g>
+                      <g class="batch-dots">
+                        <circle cx="54" cy="60" r="3" />
+                        <circle cx="54" cy="84" r="3" />
+                        <circle cx="54" cy="108" r="3" />
+                        <circle cx="54" cy="132" r="3" />
+                        <circle cx="54" cy="156" r="3" />
+                        <circle cx="54" cy="180" r="3" />
+                      </g>
+                      <g class="diagram-node-busy">
+                        <rect x="298" y="68" width="76" height="40" rx="7" />
+                        <rect x="298" y="123" width="76" height="40" rx="7" />
+                      </g>
+                      <g class="diagram-text" text-anchor="middle">
+                        <text x="336" y="94">Saturated</text>
+                        <text x="336" y="149">Saturated</text>
+                      </g>
+                      <text
+                        class="diagram-caption"
+                        x="195"
+                        y="210"
+                        text-anchor="middle"
+                      >
+                        UNBOUNDED CALLS IN FLIGHT
+                      </text>
+                    </svg>
+                  </div>
+                </div>
+                <p
+                  class="diagram-caption-text"
+                  id="diagram-caption"
+                  aria-live="polite"
+                >
+                  Batch related IDs. Bound concurrent calls. Leave room for the
+                  rest of the system.
+                </p>
+              </div>
+            </details>
+            <h3>Why the two changes belong together</h3>
+            <p>
+              Bounding concurrency controls <em>when</em> work runs. Batching
+              reduces <em>how much</em> work needs to run. Together, they
+              address resource pressure and unnecessary fan-out.
+            </p>
+          </section>
+          <section id="impact">
+            <h2>The before and after</h2>
+            <div
+              class="table-wrap"
+              role="region"
+              aria-label="Request latency comparison"
+              tabindex="0"
+            >
+              <table class="case-table">
+                <caption>
+                  Merchant-request latency
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">Before</th>
+                    <th scope="col">After</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Reported latency</th>
+                    <td>40–70 ms</td>
+                    <td>~10 ms</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Network requests</th>
+                    <td>Separate calls for child merchant IDs</td>
+                    <td>Related IDs grouped into a single call</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Concurrent work</th>
+                    <td>Per-pod task saturation</td>
+                    <td>Bounded calls in flight</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              These are reported before-and-after measurements for the merchant
+              request path. The improvement came from reducing the number of
+              calls and controlling how much network work could run
+              simultaneously.
+            </p>
+            <ul class="outcome-list">
+              <li>
+                <strong>7+ applications</strong
+                ><span
+                  >Production scope of the concurrency and resource-exhaustion
+                  work.</span
+                >
+              </li>
+              <li>
+                <strong>Fewer calls. Faster completion.</strong
+                ><span
+                  >Batching and concurrency limits addressed the cause of the
+                  resource pressure.</span
+                >
+              </li>
+            </ul>
+          </section>
+          <section id="context">
+            <h2>Reliability beyond one request path</h2>
+            <p>
+              At SpotOn, I also built an event-driven Kafka entitlement service
+              with idempotent consumers, race-condition prevention, and
+              automated failure recovery. It propagates product access across
+              merchant hierarchies and configures point-of-sale devices.
+            </p>
+            <p>
+              Related ownership includes conflict-free PIN management across
+              restaurant groups, centralized identity with Okta RBAC and
+              two-factor authentication, and Grafana authentication
+              observability across production applications.
+            </p>
+            <p class="source-note">
+              Company implementation and source code are private. This case
+              study describes my contribution at the architecture level.
+            </p>
+          </section>
+          <div class="case-closing">
+            <p>Working on a system with similar constraints?</p>
+            <a
+              class="button button-primary"
+              href="mailto:krshiwanshu@gmail.com?subject=Let%E2%80%99s%20talk%20platform%20engineering"
+              >Let’s talk engineering</a
+            >
+          </div>
+        </article>
+      </div>
+      <section class="related-case" aria-labelledby="next-case-title">
+        <div class="container">
+          <div>
+            <p class="eyebrow">Another kind of engineering decision</p>
+            <h2 id="next-case-title">
+              A healthcare platform, built from zero.
+            </h2>
+          </div>
+          <a class="button button-secondary" href="nadis.html">Explore NADIS</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer container">
+      <a class="footer-name" href="../"
+        >Shiwanshu Kumar<span aria-hidden="true">.</span></a
+      >
+      <p>Thoughtful engineering. Useful software.</p>
+      <span>© <span data-year>2026</span></span>
+    </footer>
+  </body>
+</html>
