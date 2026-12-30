@@ -1,7 +1,9 @@
-"""Copy public files for GitHub Pages deployment. Not required for local preview."""
+"""Package the portfolio and render Markdown to static HTML for GitHub Pages."""
 
 from pathlib import Path
 import shutil
+
+from blog import Blog
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "_site"
@@ -10,6 +12,8 @@ PUBLIC_DIRECTORIES = ("assets", "case-studies")
 
 
 def build():
+    # Validate and render first, so a malformed article cannot erase a good build.
+    journal = Blog().pages()
     for name in (*PUBLIC_FILES, *PUBLIC_DIRECTORIES):
         if not (ROOT / name).exists():
             raise FileNotFoundError(f"Required public asset is missing: {name}")
@@ -24,6 +28,10 @@ def build():
         shutil.copy2(ROOT / name, OUTPUT / name)
     for name in PUBLIC_DIRECTORIES:
         shutil.copytree(ROOT / name, OUTPUT / name)
+    for route, content in journal.items():
+        destination = OUTPUT / route
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(content, encoding="utf-8")
     (OUTPUT / ".nojekyll").touch()
 
     files = [path for path in OUTPUT.rglob("*") if path.is_file()]

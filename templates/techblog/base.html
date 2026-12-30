@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <title>{{ title }} — {{ config.author }}</title>
+    <meta name="description" content="{{ description }}" />
+    <link rel="canonical" href="{{ canonical }}" />
+    <meta property="og:title" content="{{ title }} — {{ config.author }}" />
+    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:url" content="{{ canonical }}" />
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+    <meta property="og:image" content="{{ config.site_url }}/assets/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {% if noindex %}<meta name="robots" content="noindex, nofollow" />{% endif %}
+    <link rel="icon" href="{{ url('assets/favicon.svg') }}" type="image/svg+xml" />
+    <link rel="preload" href="{{ url('assets/fonts/manrope-latin.woff2') }}" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="{{ asset('styles.css') }}" />
+    <link rel="stylesheet" href="{{ asset('blog.css') }}" />
+    <link rel="alternate" type="application/atom+xml" title="Techblogs" href="{{ url('techblog/feed.xml') }}" />
+    <script src="{{ asset('site.js') }}" defer></script>
+    <script src="{{ asset('blog.js') }}" defer></script>
+    {% block metadata %}{% endblock %}
+  </head>
+  <body class="journal-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{{ url() }}"><span class="brand-mark" aria-hidden="true">sk<span>.</span></span><span>Shiwanshu Kumar</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="{{ url() }}">Portfolio</a>
+          <a href="{{ url('techblog/') }}" aria-current="{% if not active %}page{% else %}true{% endif %}">Techblogs</a>
+          <a class="nav-contact" href="{{ url('#contact') }}">Let’s talk</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+    <footer class="site-footer container journal-footer">
+      <a class="footer-name" href="{{ url() }}">Shiwanshu Kumar<span aria-hidden="true">.</span></a>
+      <div><p>Software Engineer · Independent projects</p><span class="footer-affiliation">Microsoft Student Partner · 2015</span></div>
+      <a href="{{ url('techblog/feed.xml') }}">Subscribe via Atom</a>
+      <span>© <span data-year>{{ year }}</span></span>
+    </footer>
+  </body>
+</html>

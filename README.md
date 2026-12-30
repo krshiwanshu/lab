@@ -4,33 +4,63 @@ A personal software engineering portfolio focused on production outcomes, produc
 
 ## Framework and technology
 
-**The framework has not changed.** The original portfolio used plain HTML, CSS, and JavaScript; this version keeps that static, framework-free architecture. It does not use React, Next.js, Vue, or a frontend bundler.
+**The frontend is still plain HTML, CSS, and JavaScript.** There is no React, Next.js, Vue, or frontend bundler. Techblogs adds Markdown authoring and shared Jinja templates; Python renders those to ordinary HTML during deployment.
 
-| Layer         | What this project uses                                                                                    |
-| ------------- | --------------------------------------------------------------------------------------------------------- |
-| Pages         | Semantic HTML5: the homepage and three dedicated case studies                                             |
-| Styling       | CSS with shared design tokens, mobile-first layouts, reduced-motion support, and print styles             |
-| Interactions  | Vanilla JavaScript for email copying, manual leadership scrolling, architecture comparisons, and the year |
-| Fonts         | Locally hosted Manrope and Source Sans 3 variable fonts                                                   |
-| Packaging     | GitHub Actions uses Python 3 to copy public files into `_site/` for deployment                            |
-| Local preview | Python's built-in HTTP server serves the source files directly; no build step                             |
-| Hosting       | Existing GitHub Pages deployment through GitHub Actions                                                   |
+| Layer          | What this project uses                                                                             |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| Pages          | Semantic HTML5: the homepage, three case studies, and the engineering journal                      |
+| Styling        | CSS with shared design tokens, mobile-first layouts, reduced-motion support, and print styles      |
+| Interactions   | Vanilla JavaScript for email copying, manual scrolling, architecture comparisons, and blog search  |
+| Fonts          | Locally hosted Manrope and Source Sans 3 variable fonts                                            |
+| Blog authoring | Markdown files with YAML metadata; the first `# Heading` supplies the article title                |
+| Publishing     | Python 3.13, Python-Markdown, Jinja2, and PyYAML render notes and package public files in `_site/` |
+| Local preview  | `scripts/serve.py` serves source files and renders Markdown when requested; edit and refresh       |
+| Hosting        | Existing GitHub Pages deployment through GitHub Actions                                            |
 
-There is nothing to compile: the browser reads the HTML, CSS, and JavaScript directly. Python provides the local preview server and a deployment packaging utility. No npm installation or third-party runtime request is needed. The site content and navigation work without JavaScript.
+The deployed site is entirely static and stays on GitHub Pages. Python runs locally and in GitHub Actions, not on the published website. No npm installation, database, CMS account, or additional hosting is required. Content, navigation, and expandable sections work without JavaScript; search and scroll controls are progressive enhancements.
 
 ## Start locally on port 5555
 
-From the `lab` directory:
+One-time setup from the `lab` directory (Python 3.13):
 
 ```sh
-python3 -m http.server 5555 --bind 127.0.0.1
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Start the portfolio and blog preview:
+
+```sh
+.venv/bin/python scripts/serve.py --port 5555 --drafts
 ```
 
 Open [http://localhost:5555](http://localhost:5555). Press **Ctrl+C** to stop the server.
 
-Edit `index.html`, files in `case-studies/`, or files in `assets/`, then refresh the browser. No build or copy step is needed. The server does not automatically refresh the browser.
+Edit the HTML, CSS, JavaScript, Markdown, or templates and refresh the browser. **No manual build or copy step is needed.** The preview disables browser caching and reads Markdown on each request. It does not automatically refresh the browser.
 
-If an existing server was started with `--directory _site`, stop it with **Ctrl+C** in its terminal and restart it with the command above so it serves your source edits directly.
+`--drafts` includes clearly labeled local drafts; omit it to preview published notes only. If an older `python3 -m http.server` is using port 5555, stop it with **Ctrl+C** first. Use the new command for Markdown routes as well as the portfolio.
+
+## Write a techblog
+
+```sh
+.venv/bin/python scripts/new_post.py spoton "How I investigated a race condition"
+```
+
+This creates a draft in `content/techblog/spoton/` with prompts for the problem, constraints, options, decision, trade-offs, verification, and lessons. Edit its `# Title`, summary, tags, and body. Change `status: draft` to `status: published` when ready. Commit and push to `main` to use the existing GitHub Pages workflow.
+
+Use `nadis` or `projects` for the other collections. Add `--template learning` for a question / experiment / observations format. New files appear automatically; there is no article manifest or HTML page to maintain.
+
+See [the writing guide](docs/WRITING.md) for metadata, links, images, stable URLs, and templates.
+
+| Local route                             | Content                                      |
+| --------------------------------------- | -------------------------------------------- |
+| `/techblog/`                            | All published notes, with title/topic search |
+| `/techblog/spoton/`                     | SpotOn decisions and lessons                 |
+| `/techblog/nadis/`                      | NADIS architecture and product ownership     |
+| `/techblog/projects/`                   | Independent projects and experiments         |
+| `/techblog/spoton/bounded-concurrency/` | An individual article                        |
+
+On the current GitHub project site, these routes sit under `/lab/`, for example `https://krshiwanshu.github.io/lab/techblog/`. The requested `/techblog/Spoton/` and `/techblog/SpotOn/` entry points redirect to lowercase `/techblog/spoton/`. A custom domain can use the routes directly at its root.
 
 ## Content and files
 
@@ -38,9 +68,19 @@ If an existing server was started with `--directory _site`, stop it with **Ctrl+
 - `case-studies/`: reliability, NADIS, and AI-assisted software-delivery case studies. Technical diagrams live here rather than in the recruiting overview.
 - `assets/styles.css`: shared styles and responsive layouts.
 - `assets/site.js`: progressive enhancements with an explicit clipboard fallback. Leadership cards support swipe/trackpad scrolling, previous/next buttons, and arrow/Home/End keys when the track has focus. There is no autoplay; reduced-motion preferences are respected.
+- `content/techblog/{spoton,nadis,projects}/*.md`: article sources. The filename sets the URL; the first Markdown heading sets the displayed title.
+- `content/_templates/`: reusable decision and learning-note prompts.
+- `templates/techblog/`: shared listing, article, navigation, metadata, and footer templates.
+- `blog.yml`: journal title, author, production URL, and collection definitions.
+- `assets/blog.css` and `assets/blog.js`: reading layouts and browser-only title/topic search.
+- `scripts/serve.py`: local preview, including Markdown routes and optional drafts.
+- `scripts/new_post.py`: creates a draft without overwriting an existing note.
 - `assets/fonts/`: local fonts and their open-source licenses.
 - `scripts/social-preview.html`: editable source for the social-sharing image; it is not deployed.
-- `scripts/build.py`: packages public files for deployment; local preview does not use it.
+- `scripts/build.py`: renders published articles, collection pages, and an Atom feed; packages public files for deployment. Local preview does not use `_site/`.
+- `tests/test_blog.py`: checks authoring, draft exclusion, link resolution, and project-subpath routing.
+
+SpotOn experience shows the first seven complete bullet points. Adding an eighth `<li>` automatically enables a keyboard-focusable scroll region and a visible reading hint. NADIS uses a native click-to-expand architecture section. Education has a related plum treatment. AWS Activate recognition appears in both the NADIS metric and experience; the footer includes Microsoft Student Partner · 2015.
 
 The supplied résumé documents remain local reference material. There are no résumé links or downloads, and deployment packaging excludes `.docx` files from the public site.
 
@@ -60,10 +100,17 @@ The supplied résumé documents remain local reference material. There are no r�
 
 ## Deployment
 
-On pushes to `main`, GitHub Actions automatically runs `python3 scripts/build.py` and deploys `_site/`. This only copies the approved public files; it does not compile or transform them. Keeping this step in deployment excludes résumés, alternate drafts, editor files, and repository tooling from the published site.
+On pushes to `main`, GitHub Actions installs the pinned Python dependencies, runs the publishing tests, renders the Markdown, and deploys `_site/`. The homepage and case-study HTML are copied unchanged; blog HTML is generated from Markdown and templates. Only public assets and published pages enter the deployment artifact. Draft notes, raw Markdown, templates, résumés, and tooling are excluded.
 
-`_site/` is a generated deployment artifact, ignored by Git. It is not needed for local preview, and you should edit the source files rather than its copies. To inspect the exact deployment artifact locally, you can optionally run `python3 scripts/build.py`.
+`_site/` is generated and ignored by Git. **Edit source files, never `_site/`.** Its copy of `index.html` is the exact homepage sent to GitHub Pages. Local preview reads the source directly, so you do not rebuild to see edits.
 
-Commit the HTML, assets, case studies, packaging script, and workflow changes together.
+Optional checks before pushing:
 
-Relative navigation and asset paths support the GitHub Pages project subpath. Canonical and social-sharing URLs use `https://krshiwanshu.github.io/lab/`; update them if the hosting domain changes.
+```sh
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/build.py
+```
+
+Commit the source, templates, assets, requirements, scripts, tests, and workflow together. Generated output and `.venv/` remain untracked.
+
+Portfolio navigation uses relative paths; blog links use the project subpath configured in `blog.yml`. Canonical and social-sharing URLs use `https://krshiwanshu.github.io/lab/`. If the hosting domain changes, update `blog.yml` and the canonical/social metadata in the homepage and case studies.

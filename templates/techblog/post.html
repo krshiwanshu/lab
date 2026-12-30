@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block og_type %}article{% endblock %}
+{% block metadata %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"BlogPosting","headline":post.title,"description":post.summary,"datePublished":post.date.isoformat(),"dateModified":post.updated.isoformat(),"author":{"@type":"Person","name":config.author},"mainEntityOfPage":canonical} | tojson }}</script>
+{% endblock %}
+{% block content %}
+<article class="container journal-article">
+  <header class="journal-article-heading">
+    <nav class="journal-breadcrumb" aria-label="Breadcrumb"><a href="{{ url('techblog/') }}">Techblogs</a><span aria-hidden="true">/</span><a href="{{ url('techblog/' + post.collection + '/') }}">{{ group.title }}</a></nav>
+    <p class="eyebrow text-{{ group.color }}">{{ post.kind }}</p>
+    <h1>{{ post.title }}</h1>
+    <p class="journal-deck">{{ post.summary }}</p>
+    <div class="journal-byline"><span>{{ config.author }}</span><time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%b %d, %Y') }}</time><span>{{ post.minutes }} min read</span>{% if post.updated != post.date %}<span>Updated {{ post.updated.strftime('%b %d, %Y') }}</span>{% endif %}</div>
+    <ul class="journal-tags" aria-label="Topics">{% for tag in post.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+    {% if post.draft %}<p class="journal-draft">Local draft · This article is excluded from the published site and feed.</p>{% endif %}
+  </header>
+  <div class="journal-reading-layout">
+    <aside class="journal-sidebar">
+      {% if post.toc %}<details class="journal-toc" open><summary>On this page</summary><nav aria-label="Article sections">{{ post.toc | safe }}</nav></details>{% endif %}
+      <a class="journal-back" href="{{ url('techblog/' + post.collection + '/') }}">← All {{ group.title }} notes</a>
+    </aside>
+    <div class="journal-prose">{{ post.html | safe }}</div>
+  </div>
+  {% if related %}<section class="journal-related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><div>{% for other in related %}<a href="{{ other.url }}"><span class="eyebrow">{{ other.kind }}</span><strong>{{ other.title }} ↗</strong></a>{% endfor %}</div></section>{% endif %}
+</article>
+{% endblock %}

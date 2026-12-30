@@ -1,0 +1,16 @@
+title: Techblogs
+author: Shiwanshu Kumar
+site_url: https://krshiwanshu.github.io/lab
+collections:
+  spoton:
+    title: SpotOn
+    description: Reliability, identity, observability, and the decisions behind production systems.
+    color: slate
+  nadis:
+    title: NADIS
+    description: Building a healthcare platform from zero, one architectural decision at a time.
+    color: teal
+  projects:
+    title: Projects
+    description: Independent builds, experiments, and lessons to carry into the next project.
+    color: plum

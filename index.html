@@ -8,16 +8,16 @@
     <meta name="theme-color" content="#f6f8fb" />
     <meta
       name="description"
-      content="Shiwanshu Kumar is a Software Engineer and former founder in Chicago. Platform engineering at SpotOn. Founder and sole engineer of NADIS, now used across 24 facilities with 121 daily active users."
+      content="Shiwanshu Kumar is a Software Engineer in Chicago. Platform engineering at SpotOn. Lead Engineer of NADIS, an independent project now used across 24 facilities with 121 daily active users."
     />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Shiwanshu Kumar — Software Engineer & Former Founder"
+      content="Shiwanshu Kumar — Software Engineer & Independent Projects"
     />
     <meta
       property="og:description"
-      content="Software Engineer. Former founder. Platform engineering at SpotOn. Built NADIS from zero, now used across 24 healthcare facilities."
+      content="Software Engineer. Platform engineering at SpotOn. Built NADIS from zero as an independent project, now used across 24 healthcare facilities."
     />
     <meta
       property="og:image"
@@ -25,10 +25,10 @@
     />
     <meta
       property="og:image:alt"
-      content="Shiwanshu Kumar — Software Engineer and former founder. 24 healthcare facilities. 121 daily active users. 70% less manual operations work."
+      content="Shiwanshu Kumar — Software Engineer and independent projects. 24 healthcare facilities. 121 daily active users. 70% less manual operations work."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Shiwanshu Kumar — Software Engineer & Former Founder</title>
+    <title>Shiwanshu Kumar — Software Engineer & Independent Projects</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -44,15 +44,15 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/styles.css?v=20261205-experience" />
-    <script src="assets/site.js?v=20261205-experience" defer></script>
+    <link rel="stylesheet" href="assets/styles.css?v=20261206-journal" />
+    <script src="assets/site.js?v=20261206-journal" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Shiwanshu Kumar",
         "jobTitle": "Software Engineer",
-        "description": "Software engineer and former founder working on distributed systems, secure identity, and practical AI.",
+        "description": "Software engineer working on distributed systems, secure identity, and practical AI.",
         "email": "mailto:krshiwanshu@gmail.com",
         "homeLocation": { "@type": "Place", "name": "Chicago, Illinois" },
         "sameAs": [
@@ -78,6 +78,7 @@
           <a href="#work">Work</a
           ><a class="nav-secondary" href="#leadership">Leadership</a
           ><a class="nav-secondary" href="#experience">Experience</a
+          ><a class="nav-secondary" href="techblog/">Techblogs</a
           ><a class="nav-contact" href="#contact">Let’s talk</a>
         </nav>
       </div>
@@ -140,7 +141,10 @@
             <dd>
               <span class="metric-context">NADIS · Built from zero</span
               ><strong class="metric-value">24</strong
-              ><span class="metric-note">Founder & sole engineer</span>
+              ><span class="metric-note">Independent project · Lead Engineer</span>
+              <span class="metric-award award-badge"
+                >AWS Activate Grant Recipient</span
+              >
             </dd>
           </div>
           <div class="impact-stat">
@@ -200,7 +204,7 @@
           </article>
           <article class="work-card">
             <div class="work-context">
-              <span>NADIS</span><span>Founder · Sole engineer</span>
+              <span>NADIS</span><span>Independent project · Lead Engineer</span>
             </div>
             <div class="work-result">
               <strong
@@ -379,52 +383,68 @@
               <h3>SpotOn</h3>
               <span>Oct 2021 — Present</span
               ><span class="current-role">Current</span>
+              <a class="experience-journal-link" href="techblog/spoton/"
+                >Engineering Decisions and blogs
+                <span aria-hidden="true">↗</span></a
+              >
             </div>
             <div class="timeline-content">
               <h4>Software Engineer · Acting Tech Lead</h4>
-              <p>Reliability, Event Driven System, Distributed System, identity and AI-assisted engineering.</p>
-              <ul>
-                <li>
-                  Lead merchant identity, user, and merchant service engineering
-                  across reporting, reservations, and restaurant products;
-                  migrated authentication to Okta with two-factor
-                  authentication.
-                </li>
-                <li>
-                  Built Kafka entitlement propagation with idempotent consumers,
-                  race-condition prevention, and recovery paths.
-                </li>
-                <li>
-                  <strong>PES — Product Email Service:</strong> built a service
-                  that stores merchant reviews and notifies downstream systems
-                  of changes. Developed through an experimental MongoDB
-                  migration, with telemetry requiring
-                  <strong>100% before/after review parity</strong> before
-                  cutover.
-                </li>
-                <li>
-                  <strong>Identity observability:</strong> built monitoring
-                  across <strong>7 services</strong> for user activity,
-                  authentication failures, IP blocks, failed attempts, and
-                  resets.
-                </li>
-                <li>
-                  <strong>Revenue modeling:</strong> built a model to extract
-                  and display revenue, cost, and discounts across software,
-                  services, cloud, and more granular business verticals,
-                  supporting deeper cost and revenue analysis.
-                </li>
-                <li>
-                  Moved <strong>9 services</strong> to <strong>uv</strong> for
-                  Python dependency and project management, speeding up
-                  developer workflows.
-                </li>
-                <li>
-                  Built developer and operations tools that cut manual work by
-                  <strong>70%</strong>, and reduced ownership-change rebooking
-                  from <strong>weeks to days</strong>.
-                </li>
-              </ul>
+              <p>
+                Reliability, Event Driven System, Distributed System, identity
+                and AI-assisted engineering.
+              </p>
+              <div
+                class="experience-scroll"
+                data-scroll-after="7"
+                data-scroll-label="SpotOn experience"
+              >
+                <ul>
+                  <li>
+                    Lead merchant identity, user, and merchant service
+                    engineering across reporting, reservations, and restaurant
+                    products; migrated authentication to Okta with two-factor
+                    authentication.
+                  </li>
+                  <li>
+                    Built Kafka entitlement propagation with idempotent
+                    consumers, race-condition prevention, and recovery paths.
+                  </li>
+                  <li>
+                    <strong>PES — Product Email Service:</strong> built a
+                    service that stores merchant reviews and notifies downstream
+                    systems of changes. Developed through an experimental
+                    MongoDB migration, with telemetry requiring
+                    <strong>100% before/after review parity</strong> before
+                    cutover.
+                  </li>
+                  <li>
+                    <strong>Identity observability:</strong> built monitoring
+                    across <strong>7 services</strong> for user activity,
+                    authentication failures, IP blocks, failed attempts, and
+                    resets.
+                  </li>
+                  <li>
+                    <strong>Revenue modeling:</strong> built a model to extract
+                    and display revenue, cost, and discounts across software,
+                    services, cloud, and more granular business verticals,
+                    supporting deeper cost and revenue analysis.
+                  </li>
+                  <li>
+                    Moved <strong>9 services</strong> to <strong>uv</strong> for
+                    Python dependency and project management, speeding up
+                    developer workflows.
+                  </li>
+                  <li>
+                    Built developer and operations tools that cut manual work by
+                    <strong>70%</strong>, and reduced ownership-change rebooking
+                    from <strong>weeks to days</strong>.
+                  </li>
+                </ul>
+              </div>
+              <p class="experience-scroll-hint" hidden>
+                More experience below. Scroll within the list to keep reading.
+              </p>
             </div>
           </article>
           <article class="timeline-row">
@@ -440,23 +460,80 @@
                   (opens in a new tab)</span
                 ></a
               >
+              <span class="award-badge experience-award"
+                >AWS Activate Grant Recipient</span
+              >
+              <a class="experience-journal-link" href="techblog/nadis/"
+                >Engineering Decisions and blogs
+                <span aria-hidden="true">↗</span></a
+              >
             </div>
             <div class="timeline-content">
-              <h4>Founder & Principal Engineer</h4>
+              <h4>Independent Project · Principal Engineer</h4>
               <p>
-                Built from scratch and started as a side project; now used across
+                Built from scratch and started as a side project; now used
+                across
                 <strong>24 facilities</strong> with
                 <strong>121 daily active users</strong>.
               </p>
               <p class="handover-line">
                 <strong>What happened:</strong> I handed over the platform in
-                June 2025 and now provide occasional engineering guidance.
+                June 2025.
               </p>
               <p class="lesson-line">
-                <strong>What I learned:</strong> choose flexible architecture your
-                team can operate, and make access boundaries explicit before
-                adding features. Focus on model normalizations and security from Day1.
+                <strong>What I learned:</strong> choose flexible architecture
+                your team can operate, and make access boundaries explicit
+                before adding features. Focus on model normalizations and
+                security from Day1.
               </p>
+              <details class="experience-detail">
+                <summary>
+                  Explore the architecture & my ownership<span
+                    class="details-symbol"
+                    aria-hidden="true"
+                  ></span>
+                </summary>
+                <div class="experience-detail-body">
+                  <p>
+                    I built the product, backend, frontend, infrastructure, and
+                    clinical AI as the only engineer, from the first domain
+                    models through handover.
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>Architecture:</strong> a modular monolith with a
+                      shared PostgreSQL database, explicit module boundaries,
+                      and no cross-module foreign keys or imports.
+                    </li>
+                    <li>
+                      <strong>Identity:</strong> separate lifecycles for the
+                      person, facility membership, clinical eligibility, and
+                      hospital; capability-based permissions and multi-tenant
+                      isolation.
+                    </li>
+                    <li>
+                      <strong>Clinical workflows:</strong> patient records,
+                      appointments, prescriptions, diagnostics, and
+                      clinician-reviewed AI summaries, differential suggestions,
+                      and lab Q&A.
+                    </li>
+                    <li>
+                      <strong>Billing:</strong> invoices, payments, refunds, GST
+                      rules, receipt sequencing, and concurrent credit
+                      operations across clinical services.
+                    </li>
+                    <li>
+                      <strong>Delivery:</strong> an installable PWA, AWS ECS
+                      Fargate, RDS PostgreSQL, Celery/Redis workers, and
+                      SMS/email notifications. Recipient of an AWS Activate
+                      Grant.
+                    </li>
+                  </ul>
+                  <a class="text-link" href="techblog/nadis/"
+                    >Read the detailed engineering notes →</a
+                  >
+                </div>
+              </details>
             </div>
           </article>
           <article class="timeline-row">
@@ -514,14 +591,12 @@
                 platform configuration.
               </p>
             </div>
-            <div>
+            <div class="education-card">
               <span class="eyebrow">Education</span>
               <h3>M.S. Computer Science</h3>
-              <p>
-                Illinois Institute of Technology · 2020<br />B.S. Computer
-                Science & Engineering<br />University of Petroleum & Energy
-                Studies · 2017
-              </p>
+              <p>Illinois Institute of Technology · 2020</p>
+              <h3>B.S. Computer Science & Engineering</h3>
+              <p>University of Petroleum & Energy Studies · 2017</p>
             </div>
           </div>
         </details>
@@ -765,8 +840,11 @@
       <a class="footer-name" href="#main"
         >Shiwanshu Kumar<span aria-hidden="true">.</span></a
       >
-      <p>Software Engineer · Former founder</p>
-      <span>© <span data-year>2027</span></span>
+      <div>
+        <p>Software Engineer · Independent projects</p>
+        <span class="footer-affiliation">Microsoft Student Partner · 2015</span>
+      </div>
+      <span>© <span data-year>2026</span></span>
     </footer>
   </body>
 </html>
