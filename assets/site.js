@@ -67,6 +67,51 @@ if (leadershipTrack) {
   updateControls();
 }
 
+// Keep the first seven complete points visible; longer lists scroll in place.
+for (const region of document.querySelectorAll("[data-scroll-after]")) {
+  const list = region.querySelector("ul");
+  const limit = Number(region.dataset.scrollAfter);
+  const hint = region.nextElementSibling;
+  let scheduled = false;
+  function measureExperience() {
+    scheduled = false;
+    const points = [...list.children].filter((item) => item.tagName === "LI");
+    const scrollable = points.length > limit;
+    region.classList.toggle("is-scrollable", scrollable);
+    hint.hidden = !scrollable;
+    if (scrollable) {
+      const height = Math.ceil(
+        points[limit - 1].getBoundingClientRect().bottom -
+          region.getBoundingClientRect().top +
+          region.scrollTop +
+          4,
+      );
+      region.style.setProperty("--experience-visible-height", `${height}px`);
+      region.setAttribute("tabindex", "0");
+      region.setAttribute("role", "region");
+      region.setAttribute("aria-label", region.dataset.scrollLabel);
+    } else {
+      region.style.removeProperty("--experience-visible-height");
+      for (const attribute of ["tabindex", "role", "aria-label"])
+        region.removeAttribute(attribute);
+    }
+  }
+  function scheduleMeasure() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measureExperience);
+    }
+  }
+  new ResizeObserver(scheduleMeasure).observe(list);
+  new MutationObserver(scheduleMeasure).observe(list, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+  document.fonts.ready.then(scheduleMeasure);
+  scheduleMeasure();
+}
+
 const architectureButtons = document.querySelectorAll("[data-architecture]");
 const architectureCaptions = {
   before:
